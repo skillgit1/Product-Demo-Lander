@@ -497,28 +497,29 @@ export default function ConversationalSimsPage() {
             </p>
           </div>
 
-          <div className="mx-auto mt-8 aspect-video max-w-3xl overflow-hidden rounded-2xl border border-line bg-navy-deep shadow-[var(--shadow-overlay)]">
-            <iframe
-              src={LIVE_AVATAR_EMBED}
-              title="Talk to a Skillwell conversational sim"
-              className="h-full w-full"
-              allow="camera; microphone; autoplay; fullscreen"
-              allowFullScreen
-            />
-          </div>
+          {/* TEMP: the live LiveAvatar embed is swapped for a GIF of the sim
+              while usage rights are cleared (see LIVE_AVATAR_EMBED above). To
+              restore the interactive demo, put the iframe back in place of this
+              figure. */}
+          <figure className="mx-auto mt-8 max-w-3xl">
+            <div className="aspect-video overflow-hidden rounded-2xl border border-line bg-navy-deep shadow-[var(--shadow-overlay)]">
+              <img
+                src="/avatar.gif"
+                alt="A Skillwell conversational simulation in progress"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mx-auto mt-3 max-w-[58ch] text-center text-sm leading-relaxed text-ink-soft">
+              This is a Skillwell conversational simulation. Learners hold a real, spoken conversation with an AI character, then get scored against the competencies that matter and coached line by line on what to say next time.
+            </figcaption>
+          </figure>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex justify-center">
             <a
               href={DEMO_URL}
-              className="flex w-full items-center justify-center gap-2 rounded-btn bg-primary px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-btn bg-primary px-8 py-3.5 text-[15px] font-bold text-white shadow-[0_10px_26px_rgba(0,94,141,0.35)] transition-colors hover:bg-primary-hover sm:w-auto"
             >
-              See it live <Arrow />
-            </a>
-            <a
-              href={DEMO_URL}
-              className="flex w-full items-center justify-center gap-2 rounded-btn border border-line bg-panel px-6 py-3 text-sm font-semibold text-ink transition-all hover:border-primary hover:bg-primary-soft hover:text-primary sm:w-auto"
-            >
-              Book a demo
+              Request a demo <Arrow />
             </a>
           </div>
         </div>
