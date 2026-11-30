@@ -497,23 +497,10 @@ export default function ConversationalSimsPage() {
             </p>
           </div>
 
-          {/* TEMP: the live LiveAvatar embed is swapped for a GIF of the sim
-              while usage rights are cleared (see LIVE_AVATAR_EMBED above). To
-              restore the interactive demo, put the iframe back in place of this
-              figure. */}
-          <figure className="mx-auto mt-8 max-w-3xl">
-            <div className="aspect-video overflow-hidden rounded-2xl border border-line bg-navy-deep shadow-[var(--shadow-overlay)]">
-              <img
-                src="/avatar.gif"
-                alt="A Skillwell conversational simulation in progress"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <figcaption className="mx-auto mt-3 max-w-[58ch] text-center text-sm leading-relaxed text-ink-soft">
-              This is a Skillwell conversational simulation. Learners hold a real, spoken conversation with an AI character, then get scored against the competencies that matter and coached line by line on what to say next time.
-            </figcaption>
-          </figure>
-
+          {/* Hero visual intentionally omitted for now (old sim GIF removed).
+              The live LiveAvatar embed is also out pending rights clearance
+              (see LIVE_AVATAR_EMBED above). Drop a new attention-grabbing
+              image/figure here when one is ready. */}
           <div className="mt-8 flex justify-center">
             <a
               href={DEMO_URL}
