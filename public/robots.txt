@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /2027-website-staging/
+Disallow: /hubl-preview/

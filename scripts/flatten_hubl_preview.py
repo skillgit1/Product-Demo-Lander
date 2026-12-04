@@ -81,6 +81,10 @@ def main():
 
     out = out.replace("{{ page_meta.html_title }}", PLACEHOLDER_TITLE)
     out = out.replace("{{ page_meta.meta_description }}", PLACEHOLDER_DESC)
+    out = out.replace(
+        '<meta name="description"',
+        '<meta name="robots" content="noindex, nofollow, noarchive">\n  <meta name="description"',
+    )
     out = out.replace("{{ standard_header_includes }}", "<!-- standard_header_includes: HubSpot-injected, not previewable here -->")
     out = out.replace("{{ standard_footer_includes }}", "<!-- standard_footer_includes: HubSpot-injected, not previewable here -->")
     out = resolve_asset_urls(out)
