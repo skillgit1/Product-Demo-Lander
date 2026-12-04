@@ -26,6 +26,12 @@ jobs:
       # on fresh installs.
       - name: Install dependencies
         run: npm install --no-audit --no-fund --legacy-peer-deps
+      # Flattens hubspot-theme/ (real HubL source) into a static preview under
+      # public/hubl-preview/, since HubL only renders inside HubSpot's own CMS
+      # engine. This is an approximation for quick visual review, not proof
+      # the real HubL works — that still needs a live HubSpot test portal.
+      - name: Generate HubL preview
+        run: python3 scripts/flatten_hubl_preview.py
       # Relative base makes the build work at a project-pages subpath
       # (e.g. /Product-Demo-Lander/) without hardcoding the path.
       - name: Build

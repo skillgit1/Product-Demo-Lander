@@ -1,0 +1,50 @@
+[
+  {
+    "name": "tiles",
+    "label": "Stat tiles",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "default": 4
+    },
+    "children": [
+      {
+        "name": "heading",
+        "label": "Eyebrow heading",
+        "type": "text",
+        "default": "Save time, money, and resources"
+      },
+      {
+        "name": "number",
+        "label": "Number",
+        "type": "number",
+        "default": 10
+      },
+      {
+        "name": "suffix",
+        "label": "Suffix (X, %, M+, etc.)",
+        "type": "text",
+        "default": "X"
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "text",
+        "default": "Scale training delivery"
+      },
+      {
+        "name": "accent_color",
+        "label": "Accent color",
+        "type": "color",
+        "default": { "color": "#00BF80", "opacity": 100 }
+      }
+    ],
+    "default": [
+      { "heading": "Save time, money, and resources", "number": 10, "suffix": "X", "description": "Scale training delivery", "accent_color": { "color": "#00BF80", "opacity": 100 } },
+      { "heading": "Provide measurable results", "number": 40, "suffix": "%", "description": "Faster upskilling", "accent_color": { "color": "#0DC9FE", "opacity": 100 } },
+      { "heading": "Mitigate business risks", "number": 27, "suffix": "%", "description": "Average skill improvement", "accent_color": { "color": "#AFCB37", "opacity": 100 } },
+      { "heading": "Scale training initiatives", "number": 5, "suffix": "M+", "description": "Learners served by Skillwell to date", "accent_color": { "color": "#00BF80", "opacity": 100 } }
+    ]
+  }
+]

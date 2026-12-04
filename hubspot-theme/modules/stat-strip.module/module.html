@@ -1,0 +1,10 @@
+<div class="stat-strip" data-reveal>
+  {% for tile in module.tiles %}
+  <div class="stat-tile" tabindex="0" style="--tile-acc:{{ tile.accent_color.color }}">
+    <span class="stat-head">{{ tile.heading }}</span>
+    <span class="stat-num" data-count="{{ tile.number }}" data-suffix="{{ tile.suffix }}">0{{ tile.suffix }}</span>
+    <span class="stat-desc">{{ tile.description }}</span>
+    <div class="spark" aria-hidden="true"><i style="height:30%"></i><i style="height:45%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:100%"></i></div>
+  </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,121 @@
+<!--
+  Base layout. Page templates (e.g. home.html) should:
+    {% extends "./layouts/base.html" %}
+    {% block page_content %} ... {% endblock %}
+
+  STATUS: v1 scaffold, homepage-only. Nav/footer are inlined here rather than
+  split into their own editable modules — fast to ship, but if marketing wants
+  to edit menu items without a developer, pull nav/footer out into modules next.
+  URL slugs below (use-cases/*, platform/*, services/*) are placeholders for
+  pages that don't exist as real HubL templates yet; keep them consistent with
+  whatever slugs those pages actually get when they're built.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_meta.html_title }}</title>
+  <meta name="description" content="{{ page_meta.meta_description }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Krub:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ get_asset_url('../css/main.css') }}">
+
+  {{ standard_header_includes }}
+</head>
+<body>
+
+<header class="site">
+  <nav class="main" aria-label="Main">
+    <a href="/" class="nav-logo" aria-label="Skillwell home">
+      <img src="{{ get_asset_url('../images/logo.png') }}" alt="Skillwell" width="140" height="26">
+    </a>
+    <ul class="nav-links">
+      <li>
+        <button aria-haspopup="true">Who we are<svg class="care" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="mega">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <ul>
+                <li><a href="/about-us">About us</a></li>
+                <li>
+                  <a href="/use-cases">Use cases</a>
+                  <ul class="mega-sub">
+                    <li><a href="/use-cases/higher-education">Higher education</a></li>
+                    <li><a href="/use-cases/frontline-workforce">Frontline workforce</a></li>
+                    <li><a href="/use-cases/professional-associations">Professional associations</a></li>
+                    <li><a href="/use-cases/life-sciences">Pharma &amp; life sciences</a></li>
+                    <li><a href="/use-cases/consulting-firms">Consulting firms</a></li>
+                    <li><a href="/use-cases/leadership-development">Leadership development</a></li>
+                  </ul>
+                </li>
+                <li><a href="/integrations">Integrations</a></li>
+                <li><a href="https://tryskillwell.com" target="_blank" rel="noopener">Take a tour</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <button aria-haspopup="true">What we do<svg class="care" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="mega">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <ul>
+                <li><a href="https://tryskillwell.com" target="_blank" rel="noopener">Take a tour</a></li>
+                <li>
+                  <a href="/platform">Platform</a>
+                  <ul class="mega-sub">
+                    <li><a href="/platform/simulate">Skillwell Simulate</a></li>
+                    <li><a href="/platform/adapt">Skillwell Adapt</a></li>
+                    <li><a href="/platform/conversations">Skillwell Conversations</a></li>
+                    <li><a href="/platform/verify">Skillwell Verify</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="/services">Services</a>
+                  <ul class="mega-sub">
+                    <li><a href="/services/build-learning">Build learning</a></li>
+                    <li><a href="/services/skills-taxonomy">Skills taxonomy</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><a href="/resources">Resources</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://tryskillwell.com" class="btn btn-ghost" target="_blank" rel="noopener">Try Skillwell</a>
+      <a href="#demo" class="btn btn-primary">Book a demo</a>
+    </div>
+  </nav>
+</header>
+
+{% block page_content %}{% endblock %}
+
+<footer class="site" id="company">
+  <div class="wrap">
+    <div class="footer-top">
+      <img src="{{ get_asset_url('../images/logo.png') }}" alt="Skillwell" width="110" height="21" style="filter:brightness(0) invert(1)">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about-us">Who we are</a>
+        <a href="/platform">What we do</a>
+        <a href="/resources">Resources</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>hello@skillwell.com &nbsp;&middot;&nbsp; (800) 248-6142</span>
+      <span>Copyright &copy; 2026. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+{{ standard_footer_includes }}
+<script src="{{ get_asset_url('../js/main.js') }}"></script>
+</body>
+</html>

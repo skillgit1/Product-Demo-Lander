@@ -1,0 +1,327 @@
+<!--
+templateType: page
+isAvailableForNewContent: true
+label: Homepage
+-->
+{% extends "./layouts/base.html" %}
+
+{% block page_content %}
+<main id="top">
+
+<!-- inline, not a separate .js file, since get_asset_url() only resolves inside HubL -->
+<script>
+  window.SW_GIFS = {
+    avatar: "{{ get_asset_url('../images/avatar_loop.gif') }}",
+    lab: "{{ get_asset_url('../images/cards/lab.gif') }}",
+    corp: "{{ get_asset_url('../images/cards/corp.gif') }}",
+    'learning-map': "{{ get_asset_url('../images/cards/learning-map.gif') }}"
+  };
+</script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Verified skills training<br>for <span class="flip-wrap"><span class="flip-word" id="flipWord">frontline workers</span></span>.</h1>
+      <p class="lede">Skillwell delivers personalized skills training through an immersive, adaptive learning platform — closing skill gaps faster, with verified proof it worked.</p>
+      <div class="hero-ctas">
+        <a href="#demo" class="btn btn-primary btn-pill" data-sw-mag="1">
+          Book a demo
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://tryskillwell.com" class="btn btn-ghost btn-pill" data-sw-mag="1" target="_blank" rel="noopener">Try Skillwell</a>
+      </div>
+      <a href="#try" class="hero-assistants">
+        <span class="ha-label">Also works inside</span>
+        <span class="ha-chips">
+          <span class="ha-chip" title="Claude"><svg width="15" height="15" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></span>
+          <span class="ha-chip" title="ChatGPT"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#0D0D0D"/></svg></span>
+          <span class="ha-chip" title="Gemini"><svg width="15" height="15" viewBox="0 0 24 24"><defs><linearGradient id="gemGrad3" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#D86BE0"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad3)"/></svg></span>
+        </span>
+      </a>
+    </div>
+
+    <div class="proof-card reveal" data-reveal id="proofCard">
+      <div class="pc-top">
+        <div class="who"><strong id="pcWho">M. Alvarez</strong><span id="pcRole">Field Technician</span></div>
+        <span class="stamp">
+          <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 8" stroke="#0E4854" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Verified
+        </span>
+      </div>
+      <div class="skill-rows" id="pcSkills">
+        <div class="skill-row">
+          <div class="sr-top"><span>De-escalating an angry customer</span><b>92</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="sr-top"><span>Diagnosing before replacing parts</span><b>88</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="sr-top"><span>Closing the ticket correctly</span><b>95</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+        </div>
+      </div>
+      <div class="pc-foot">
+        <span>3 simulations, 14 minutes total</span>
+        <span id="pcSync">Synced to Workday ↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust" style="padding-top:0">
+  <div class="wrap trust-row">
+    <span class="trust-label">Verified by teams at</span>
+    <div class="trust-logos">
+      <img src="{{ get_asset_url('../images/trust-logos/amazon.png') }}" alt="Amazon">
+      <img src="{{ get_asset_url('../images/trust-logos/capgemini.png') }}" alt="Capgemini">
+      <img src="{{ get_asset_url('../images/trust-logos/merck.png') }}" alt="Merck">
+      <img src="{{ get_asset_url('../images/trust-logos/ochsner.png') }}" alt="Ochsner">
+      <img src="{{ get_asset_url('../images/trust-logos/ucf.png') }}" alt="UCF">
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR / USE CASES. Links point to use-case page slugs that don't exist
+     as real HubL templates yet (homepage is the v1 scope) — keep these slugs
+     consistent with whatever those pages get built with. -->
+<section class="band-dark" id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Build realistic skills training for any scenario.</h2>
+      <p>Branching simulations, conversational AI coaching, adaptive learning, and skills reporting in one place. Training that fits the person, and results you can show the business.</p>
+    </div>
+    <div class="uc-scroll">
+      <a class="uc-card" href="/use-cases/higher-education" style="--uc1:#4d3775;--uc2:#0a3741;--d:0s">
+        <div class="uc-scene"><img class="uc-video" alt="" loading="lazy"></div>
+        <div class="uc-tagline"><span class="uc-industry">Higher education</span><h4>Mock interview before the real one</h4></div>
+      </a>
+      <a class="uc-card" href="/use-cases/frontline-workforce" style="--uc1:#7a4a22;--uc2:#0a3741;--d:-2.4s">
+        <div class="uc-scene"><img class="uc-video" alt="" loading="lazy"></div>
+        <div class="uc-tagline"><span class="uc-industry">Frontline workforce</span><h4>De-escalating an angry customer at the counter</h4></div>
+      </a>
+      <a class="uc-card" href="/use-cases/professional-associations" style="--uc1:#1d5c82;--uc2:#0a3741;--d:-5.1s">
+        <div class="uc-scene"><img class="uc-video" data-gif="learning-map" alt="" loading="lazy"></div>
+        <div class="uc-tagline"><span class="uc-industry">Professional associations</span><h4>Certification exam readiness for members</h4></div>
+      </a>
+      <a class="uc-card" href="/use-cases/life-sciences" style="--uc1:#2a7050;--uc2:#0a3741;--d:-1.2s">
+        <div class="uc-scene"><img class="uc-video" data-gif="lab" alt="" loading="lazy"></div>
+        <div class="uc-tagline"><span class="uc-industry">Pharma &amp; life sciences</span><h4>Compliance training that holds up to audit</h4></div>
+      </a>
+      <a class="uc-card" href="/use-cases/consulting-firms" style="--uc1:#1f7a86;--uc2:#0a3741;--d:-3.7s">
+        <div class="uc-scene"><img class="uc-video" data-gif="corp" alt="" loading="lazy"></div>
+        <div class="uc-tagline"><span class="uc-industry">Consulting firms</span><h4>Handling client pushback in a high-stakes meeting</h4></div>
+      </a>
+      <a class="uc-card" href="/use-cases/leadership-development" style="--uc1:#5c7623;--uc2:#0a3741;--d:-6.3s">
+        <div class="uc-scene"><img class="uc-video" alt="" loading="lazy"></div>
+        <div class="uc-tagline"><span class="uc-industry">Leadership development</span><h4>A hard conversation with a direct report</h4></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRY SKILLWELL EMBED -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Try a preview of Skillwell.</h2>
+      <p>Personalize your learning map, test a branching simulation, and experience what a learner sees.</p>
+    </div>
+    <div class="embed-panel">
+      <iframe
+        src="https://tryskillwell.com/?utm_source=embed&utm_medium=iframe"
+        title="Skillwell interactive product demo"
+        loading="lazy"
+        allow="fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="display:block;width:100%;max-width:1200px;height:clamp(560px,80vh,820px);margin:0 auto;border:0;border-radius:12px;box-shadow:0 12px 40px rgba(16,41,46,.2);background:#f6f7f8;">
+        <a href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open the Skillwell demo</a>
+      </iframe>
+      <p class="embed-fallback">Embed not loading? <a href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOOP -->
+<section class="band-dark" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Assess. Practice. Verify.</h2>
+      <p>A continuous loop that keeps every learner moving forward, not a module they complete once and forget.</p>
+      <a href="#" class="video-cta" aria-label="Play product walkthrough video" data-sw-mag="1">
+        <span class="vc-play"><svg width="14" height="14" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5 L23 14 L9 23 Z" fill="#0E4854"/></svg></span>
+        <span class="vc-label">See Skillwell in 90 seconds</span>
+      </a>
+    </div>
+    <div class="loop-rail">
+      <div class="loop-card">
+        <div class="loop-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#AFCB37" stroke-width="2"/><path d="M15.5 15.5 L21 21" stroke="#AFCB37" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Find the real gap</h3>
+        <p>A short diagnostic places each learner against the skill, not the seat time they've logged.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="#00BF80"/></svg></div>
+        <h3>Rehearse the real situation</h3>
+        <p>Branching simulations built from your actual scenarios: the angry customer, the compliance edge case, the hard conversation.</p>
+      </div>
+      <div class="loop-card">
+        <div class="loop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 L19 6 V12 C19 17 16 20.5 12 22 C8 20.5 5 17 5 12 V6 Z" stroke="#0DC9FE" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12 L11 14.5 L16 9" stroke="#0DC9FE" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Ship the proof</h3>
+        <p>A scored, timestamped record goes wherever you need it: a manager dashboard, an HRIS, or an auditor's request.</p>
+      </div>
+    </div>
+    <div class="loop-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 1 3 6.7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3 17v-5h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Every verified gap becomes the next assessment.
+    </div>
+    <div class="why-us">
+      <div class="why-card-block">
+        <h3>AI can explain a skill. It can't make you own it.</h3>
+        <div class="why-row">
+          <div class="why-item" style="--why-acc:var(--c-verified-dark)">
+            <span class="why-lead">AI gets you partway.</span>
+            Most jobs still need someone who actually knows the material, not just someone who can ask.
+          </div>
+          <div class="why-item" style="--why-acc:var(--c-lime)">
+            <span class="why-lead">Most training doesn't stick.</span>
+            One-off modules fade fast. Skills need rehearsal, not another video.
+          </div>
+          <div class="why-item" style="--why-acc:var(--c-verified-dark)">
+            <span class="why-lead">Built to transfer.</span>
+            Rehearsal and verification, not modules, so the skill holds up on the job.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS — real editable module, see modules/stat-strip.module -->
+<section class="band-dark" id="proof">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Results you can prove, with business impact you'll notice.</h2>
+    </div>
+    {% module "stats" path="../modules/stat-strip.module" %}
+  </div>
+</section>
+
+<!-- CASE STUDIES — TODO: not converted yet. The source module has ~20 inlined
+     base64 customer photos; those need to become real uploaded image assets
+     before this becomes a proper HubL module. Flagging rather than guessing. -->
+<!-- <div id="customers">{% module "customer_stories" path="../modules/customer-stories.module" %}</div> -->
+
+<!-- TRY IT -->
+<section class="try-section" id="try">
+  <div class="wrap try-grid">
+    <div class="try-copy">
+      <h2>Skillwell works where you do.</h2>
+      <p class="lede">Once training is deployed to your team or students, ask Claude, ChatGPT, or Gemini to launch a simulation, pull a skill report, or check who's job-ready. Skillwell does the work and hands back the result.</p>
+      <p style="font-size:14px;color:var(--c-mist-soft);margin:-12px 0 24px">Concept preview, scoped for the MCP build. Not yet live.</p>
+      <div class="hero-ctas">
+        <a href="#demo" class="btn btn-primary on-dark">Book a demo</a>
+        <a href="https://tryskillwell.com" target="_blank" rel="noopener" class="btn btn-ghost on-dark">Try Skillwell</a>
+      </div>
+    </div>
+    <div>
+      <div class="engine-tabs" role="tablist" aria-label="Choose assistant">
+        <button class="engine-tab" role="tab" aria-selected="true" style="--eng-bg:#F4F3EE;--eng-fg:#3D3929">
+          <svg width="13" height="13" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg>
+          Claude
+        </button>
+        <button class="engine-tab" role="tab" aria-selected="false" style="--eng-bg:#fff;--eng-fg:#0D0D0D">
+          <svg width="13" height="13" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#0D0D0D"/></svg>
+          ChatGPT
+        </button>
+        <button class="engine-tab" role="tab" aria-selected="false" style="--eng-bg:#fff;--eng-fg:#1F1F1F">
+          <svg width="13" height="13" viewBox="0 0 24 24"><defs><linearGradient id="gemGrad" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#D86BE0"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad)"/></svg>
+          Gemini
+        </button>
+      </div>
+      <div class="chat-card" id="chatCard" data-engine="claude">
+        <div class="chat-winbar" id="chatWinbar">
+          <span class="wb-mark" id="wbMark"></span>
+          <span class="wb-name" id="wbName">Claude</span>
+          <span class="wb-model" id="wbModel">Sonnet 5.5</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div class="chat-line user">
+            <div class="chat-bubble user-bubble">Launch a sim for a new manager's first difficult conversation with a direct report.</div>
+          </div>
+          <div class="chat-line">
+            <div class="chat-bubble">
+              <div class="chat-tool"><span class="ct-badge">S</span>Used Skillwell, and 2 more tools<span class="ct-chevron">›</span></div>
+              Found it. Launching "Managing Up, Managing Down" in Skillwell Simulate: a branching conversation with a direct report on a missed deadline. It scores tone, clarity, and whether the plan actually gets agreed to.
+              <div class="chat-cta" id="chatCta" style="background:#D97757">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Open in Skillwell
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-inputbar">Reply to Claude…<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What does Skillwell do?</summary>
+        <p>Skillwell is an immersive, adaptive training platform. It runs branching simulations of real work situations, adapts each learner's path to their current skill level, and produces a verified, scored record of what they can actually do.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does Skillwell cost?</summary>
+        <p>Pricing scales with your program, typically per learner, with enterprise quotes for larger rollouts. Most teams start with a scoped pilot around one use case. Book a demo for a quote built around your numbers.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we reuse our existing training content?</summary>
+        <p>Yes. Skillwell imports existing video, SCORM packages, and PDFs, and can build new simulations around that material rather than replacing it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How fast can we build a simulation?</summary>
+        <p>Most teams have a working simulation built around a real scenario within days, not months, using Skillwell Simulate's authoring tools.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What skills data does Skillwell capture?</summary>
+        <p>Every simulation produces a scored, timestamped skill record, not just a completion flag, that can sync to an LMS, HRIS, or manager dashboard.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Skillwell work for higher education?</summary>
+        <p>Yes. Skillwell runs workplace simulations and verified skill records for colleges and universities, helping students show employers applied skills, not just credits.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happened to ETU and Realizeit?</summary>
+        <p>ETU and Realizeit joined forces to become Skillwell. Realizeit is now Skillwell Adapt, and ETU is now Skillwell Simulate, unified on one platform alongside Skillwell Verify.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Skillwell secure and compliant?</summary>
+        <p>Yes. Skillwell is built to enterprise security and compliance standards. See the security page for certifications and architecture details.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO — placeholder until the real HubSpot meetings/lead form is ready -->
+<section id="demo" class="band-sand">
+  <div class="wrap" style="max-width:720px;text-align:center">
+    <h2 style="margin-bottom:16px">See it in action, or try it yourself.</h2>
+    <p style="color:var(--c-ink-80);font-size:17px;margin-bottom:34px">No pressure and no commitment. Book a 30-minute walkthrough built around your people, or jump into a real simulation right now.</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <!-- HUBSPOT MEETINGS EMBED PLACEHOLDER — swap for the real booking link/embed once set up -->
+      <div style="display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border:1.5px dashed var(--c-mist-soft);border-radius:999px;color:var(--c-ink-80);font-size:14px">
+        HubSpot meetings embed goes here
+      </div>
+      <a href="https://tryskillwell.com" target="_blank" rel="noopener" class="btn btn-ghost btn-pill" data-sw-mag="1">Try Skillwell</a>
+    </div>
+  </div>
+</section>
+
+</main>
+{% endblock %}
