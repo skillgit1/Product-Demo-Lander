@@ -553,13 +553,21 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
 .prob-row>div.in{opacity:1;transform:none}
 .prob-row h3{font-family:var(--font-display);font-size:19px;color:var(--c-ink);margin-bottom:10px}
 .prob-row p{font-size:14.5px;color:var(--c-ink-80);line-height:1.6}
-.gallery-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.gallery-card{margin:0;opacity:0;transform:translateY(26px);transition:opacity .7s ease calc(var(--i)*.14s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*.14s)}
+.gallery-row{width:100vw;margin-left:calc(50% - 50vw);display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(32px,calc(50vw - var(--max)/2 + 32px)) 8px;scrollbar-width:none;-ms-overflow-style:none}
+.gallery-row::-webkit-scrollbar{display:none}
+.gallery-card{margin:0;flex:0 0 min(480px,85vw);scroll-snap-align:start;opacity:0;transform:translateY(26px);transition:opacity .7s ease calc(var(--i)*.14s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*.14s)}
 .gallery-card.in{opacity:1;transform:none}
-.g-visual{aspect-ratio:4/5;border-radius:22px;display:flex;align-items:flex-end;padding:30px;overflow:hidden;background-size:cover;background-position:center}
-.g-visual span{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.2;color:var(--c-paper);text-wrap:balance;max-width:12ch}
-.gallery-card figcaption{margin-top:16px;font-size:15px;color:var(--c-ink-80);line-height:1.6;max-width:40ch}
-@media (max-width:900px){.prob-row{grid-template-columns:1fr;gap:28px;margin-top:48px}.gallery-row{grid-template-columns:1fr}.g-visual{aspect-ratio:16/10}.statement{padding:72px 0 24px}}
+.g-visual{aspect-ratio:4/5;border-radius:22px;padding:26px;overflow:hidden;background-size:cover;background-position:center;display:flex}
+.g-frame{flex:1;display:flex;flex-direction:column;background:var(--c-paper);border-radius:14px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+.g-frame-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--c-mist-soft);flex:none}
+.g-frame-bar i{width:8px;height:8px;border-radius:50%;background:var(--c-mist-soft)}
+.g-frame-bar span{margin-left:8px;font-family:var(--font-body);font-size:12.5px;font-weight:600;color:var(--c-ink-80);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-frame-body{flex:1;background:#F5F6F4;display:grid;place-items:center}
+.g-frame-body span{font-size:12.5px;color:var(--c-mist);border:1.5px dashed var(--c-mist-soft);border-radius:999px;padding:8px 16px}
+.g-frame-body img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.gallery-card figcaption{margin-top:16px;font-size:15px;color:var(--c-ink-80);line-height:1.6;max-width:44ch}
+.gallery-card figcaption b{color:var(--c-ink);font-weight:600}
+@media (max-width:900px){.prob-row{grid-template-columns:1fr;gap:28px;margin-top:48px}.gallery-card{flex-basis:82vw}.statement{padding:72px 0 24px}}
 @media (prefers-reduced-motion:reduce){.statement h2,.statement-sub,.prob-row>div,.gallery-card{transition:opacity .3s ease;transform:none}}
 .story-band{width:100vw;margin-left:calc(50% - 50vw);background:var(--c-ink);padding:96px 0 104px;margin-top:80px}
 .story-kicker{display:inline-block;font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-lime);margin-bottom:18px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.16,1,.3,1)}
@@ -2872,16 +2880,34 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
       <div class="gallery-row">
         <figure class="gallery-card" data-reveal style="--i:0">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Turn content into practice</span></div>
-          <figcaption>AI converts your existing materials into branching, scenario-based simulations, especially useful for business, healthcare, nursing, and other career-oriented programs.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Turn content into practice</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Turn content into practice.</b> AI converts your existing materials into branching, scenario-based simulations, especially useful for business, healthcare, nursing, and other career-oriented programs.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:1">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Personalize every pathway</span></div>
-          <figcaption>Students skip what they already know and get real-time remediation exactly where they're struggling.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Personalize every pathway</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Personalize every pathway.</b> Students skip what they already know and get real-time remediation exactly where they're struggling.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:2">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Give faculty real insight</span></div>
-          <figcaption>Every interaction feeds faculty a live view of who's on track and who needs intervention, before the midterm.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Give faculty real insight</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Give faculty real insight.</b> Every interaction feeds faculty a live view of who's on track and who needs intervention, before the midterm.</figcaption>
         </figure>
       </div>
     </section>
@@ -3056,16 +3082,34 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
       <div class="gallery-row">
         <figure class="gallery-card" data-reveal style="--i:0">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Practice before it gets real</span></div>
-          <figcaption>Prepare frontline employees for high-stakes, hands-on situations before they happen on the job. Merck delivered mandatory compliance training 15x faster than instructor-led training.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Practice before it gets real</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Practice before it gets real.</b> Prepare frontline employees for high-stakes, hands-on situations before they happen on the job. Merck delivered mandatory compliance training 15x faster than instructor-led training.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:1">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Less time, more relevant learning</span></div>
-          <figcaption>Skip what employees already know, or train on every mandatory step when the regulation requires it. AstraZeneca reduced compliance training time by up to 30%.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Less time, more relevant learning</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Less time, more relevant learning.</b> Skip what employees already know, or train on every mandatory step when the regulation requires it. AstraZeneca reduced compliance training time by up to 30%.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:2">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Know who's ready, have the proof</span></div>
-          <figcaption>Capture competency data across roles and locations so managers have evidence, not just completion records, to support compliance and audits.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Know who's ready, have the proof</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Know who's ready, have the proof.</b> Capture competency data across roles and locations so managers have evidence, not just completion records, to support compliance and audits.</figcaption>
         </figure>
       </div>
     </section>
@@ -3230,16 +3274,34 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
       <div class="gallery-row">
         <figure class="gallery-card" data-reveal style="--i:0">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Practice the real scenario</span></div>
-          <figcaption>Build realistic, scenario-based practice around your actual competency model, not just test questions.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Practice the real scenario</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Practice the real scenario.</b> Build realistic, scenario-based practice around your actual competency model, not just test questions.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:1">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Close gaps before the exam</span></div>
-          <figcaption>Members focus their study time on exactly the areas where they're not yet ready.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Close gaps before the exam</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Close gaps before the exam.</b> Members focus their study time on exactly the areas where they're not yet ready.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:2">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Issue a verified credential</span></div>
-          <figcaption>Give employers and members a verified competency record behind every certification.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Issue a verified credential</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Issue a verified credential.</b> Give employers and members a verified competency record behind every certification.</figcaption>
         </figure>
       </div>
     </section>
@@ -3413,16 +3475,34 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
       <div class="gallery-row">
         <figure class="gallery-card" data-reveal style="--i:0">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Accelerate time to competency</span></div>
-          <figcaption>Use our adaptive platform to rapidly ensure tens of thousands of learners are verifiably competent in required compliance areas.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Accelerate time to competency</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Accelerate time to competency.</b> Use our adaptive platform to rapidly ensure tens of thousands of learners are verifiably competent in required compliance areas.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:1">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Cut mandatory training time</span></div>
-          <figcaption>Reclaim thousands of hours. Your team tests out of known compliance material, focusing only on their knowledge gaps.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Cut mandatory training time</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Cut mandatory training time.</b> Reclaim thousands of hours. Your team tests out of known compliance material, focusing only on their knowledge gaps.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:2">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Master high-stakes conversations</span></div>
-          <figcaption>Let medical and commercial teams practice difficult questions from healthcare professionals in realistic, data-rich simulations.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Master high-stakes conversations</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Master high-stakes conversations.</b> Let medical and commercial teams practice difficult questions from healthcare professionals in realistic, data-rich simulations.</figcaption>
         </figure>
       </div>
     </section>
@@ -3599,16 +3679,34 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
       <div class="gallery-row">
         <figure class="gallery-card" data-reveal style="--i:0">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Continuously build expertise</span></div>
-          <figcaption>Rapidly deploy training on the latest market trends, technologies, and compliance issues.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Continuously build expertise</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Continuously build expertise.</b> Rapidly deploy training on the latest market trends, technologies, and compliance issues.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:1">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Master high-stakes client skills</span></div>
-          <figcaption>Let your team practice and master client presentations, negotiations, and stakeholder management in realistic, immersive simulations.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Master high-stakes client skills</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Master high-stakes client skills.</b> Let your team practice and master client presentations, negotiations, and stakeholder management in realistic, immersive simulations.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:2">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Maximize your experts' time</span></div>
-          <figcaption>Empower senior talent to test out of known content, focusing development on strategic, high-value skills.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Maximize your experts' time</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Maximize your experts' time.</b> Empower senior talent to test out of known content, focusing development on strategic, high-value skills.</figcaption>
         </figure>
       </div>
     </section>
@@ -3783,16 +3881,34 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
       <div class="gallery-row">
         <figure class="gallery-card" data-reveal style="--i:0">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Personalized leadership journeys</span></div>
-          <figcaption>Our AI engine assesses each leader's current skills and delivers a unique, adaptive pathway focused on their specific development gaps.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Personalized leadership journeys</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Personalized leadership journeys.</b> Our AI engine assesses each leader's current skills and delivers a unique, adaptive pathway focused on their specific development gaps.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:1">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Realistic high-impact practice</span></div>
-          <figcaption>Leaders apply their knowledge in immersive simulations of real-world business challenges, building confidence to lead under pressure.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Realistic high-impact practice</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Realistic high-impact practice.</b> Leaders apply their knowledge in immersive simulations of real-world business challenges, building confidence to lead under pressure.</figcaption>
         </figure>
         <figure class="gallery-card" data-reveal style="--i:2">
-          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Data-driven readiness insights</span></div>
-          <figcaption>Move beyond self-assessments. The platform provides objective, verifiable data on leadership competence.</figcaption>
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))">
+            <div class="g-frame">
+              <div class="g-frame-bar"><i></i><i></i><i></i><span>Data-driven readiness insights</span></div>
+              <!-- PRODUCT SCREENSHOT SLOT: replace the span below with the real UI capture, e.g. <img src="..." alt=""> -->
+              <div class="g-frame-body"><span>Product UI screenshot</span></div>
+            </div>
+          </div>
+          <figcaption><b>Data-driven readiness insights.</b> Move beyond self-assessments. The platform provides objective, verifiable data on leadership competence.</figcaption>
         </figure>
       </div>
     </section>
