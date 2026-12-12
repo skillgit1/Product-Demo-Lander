@@ -543,43 +543,31 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
 .feature-card h3{font-size:19px;color:var(--c-ink);font-family:var(--font-display)}
 .feature-card p{font-size:14.5px;line-height:1.6;color:var(--c-ink-80)}
 /* USE CASE PAGES: segment cards, testimonial quote, before/after table */
+.statement{padding:96px 0 40px;text-align:center}
+.statement h2{font-size:clamp(32px,4.4vw,54px);line-height:1.1;letter-spacing:-.015em;color:var(--c-ink);max-width:21ch;margin:0 auto;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.statement h2.in{opacity:1;transform:none}
+.statement-sub{margin:20px auto 0;color:var(--c-ink-80);font-size:17.5px;max-width:52ch;opacity:0;transform:translateY(16px);transition:opacity .7s ease .1s,transform .8s cubic-bezier(.16,1,.3,1) .1s}
+.statement-sub.in{opacity:1;transform:none}
+.prob-row{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:72px;text-align:left}
+.prob-row>div{border-top:1.5px solid var(--c-ink);padding-top:20px;opacity:0;transform:translateY(20px);transition:opacity .7s ease calc(var(--i)*.12s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*.12s)}
+.prob-row>div.in{opacity:1;transform:none}
+.prob-row h3{font-family:var(--font-display);font-size:19px;color:var(--c-ink);margin-bottom:10px}
+.prob-row p{font-size:14.5px;color:var(--c-ink-80);line-height:1.6}
+.gallery-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.gallery-card{margin:0;opacity:0;transform:translateY(26px);transition:opacity .7s ease calc(var(--i)*.14s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*.14s)}
+.gallery-card.in{opacity:1;transform:none}
+.g-visual{aspect-ratio:4/5;border-radius:22px;display:flex;align-items:flex-end;padding:30px;overflow:hidden;background-size:cover;background-position:center}
+.g-visual span{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.2;color:var(--c-paper);text-wrap:balance;max-width:12ch}
+.gallery-card figcaption{margin-top:16px;font-size:15px;color:var(--c-ink-80);line-height:1.6;max-width:40ch}
+@media (max-width:900px){.prob-row{grid-template-columns:1fr;gap:28px;margin-top:48px}.gallery-row{grid-template-columns:1fr}.g-visual{aspect-ratio:16/10}.statement{padding:72px 0 24px}}
+@media (prefers-reduced-motion:reduce){.statement h2,.statement-sub,.prob-row>div,.gallery-card{transition:opacity .3s ease;transform:none}}
 .story-band{width:100vw;margin-left:calc(50% - 50vw);background:var(--c-ink);padding:96px 0 104px;margin-top:80px}
 .story-kicker{display:inline-block;font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-lime);margin-bottom:18px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.16,1,.3,1)}
-.story-kicker.solution{margin-top:96px;color:var(--c-sky)}
 .story-kicker.in{opacity:1;transform:none}
 .story-q{font-size:clamp(30px,3.6vw,46px);line-height:1.14;color:var(--c-paper);max-width:22ch;margin-bottom:16px;opacity:0;transform:translateY(22px);transition:opacity .7s ease .08s,transform .8s cubic-bezier(.16,1,.3,1) .08s}
 .story-q.in{opacity:1;transform:none}
 .story-sub{color:var(--c-mist-soft);font-size:17px;max-width:56ch;margin-bottom:8px;opacity:0;transform:translateY(18px);transition:opacity .7s ease .16s,transform .8s cubic-bezier(.16,1,.3,1) .16s}
 .story-sub.in{opacity:1;transform:none}
-.story-list{margin-top:48px;display:flex;flex-direction:column;gap:40px;max-width:760px}
-.story-item{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;opacity:0;transform:translateY(26px);transition:opacity .7s ease calc(var(--i)*.12s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*.12s)}
-.story-item.in{opacity:1;transform:none}
-.story-idx{font-family:var(--font-display);font-weight:700;font-size:30px;color:var(--p-c1);line-height:1.1;padding-top:2px}
-.story-item.solution .story-idx{color:var(--c-sky)}
-.story-item h3{font-family:var(--font-display);font-size:22px;color:var(--c-paper);margin-bottom:8px}
-.story-item p{color:var(--c-mist-soft);font-size:15.5px;line-height:1.6;max-width:54ch}
-.bubble-cloud{position:relative;height:420px;margin-top:16px}
-.bubble{position:absolute;display:inline-flex;align-items:center;justify-content:center;background:var(--c-paper);border:1.5px solid var(--c-mist-soft);box-shadow:0 18px 40px -22px rgba(14,72,84,.4);opacity:0;transform:scale(.4);transition:opacity .55s ease calc(var(--i)*.07s),transform .7s cubic-bezier(.2,1.4,.3,1) calc(var(--i)*.07s)}
-.bubble.in{opacity:1;transform:scale(1)}
-.bubble-ic{border-radius:50%}
-.bubble-pill{border-radius:999px;padding:12px 20px;font-family:var(--font-body);font-weight:600;font-size:14px;color:var(--c-ink);white-space:nowrap}
-@media (max-width:900px){.bubble-cloud{height:560px}.bubble-pill{font-size:12.5px;padding:9px 14px}}
-.mcp-band{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-@media (max-width:900px){.mcp-band{grid-template-columns:1fr}}
-.mini-chat{background:var(--c-paper);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);opacity:0;transform:translateY(26px);transition:opacity .7s ease .2s,transform .8s cubic-bezier(.16,1,.3,1) .2s}
-.mini-chat.in{opacity:1;transform:none}
-.mini-chat-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--c-mist-soft);font-family:var(--font-body)}
-.mini-chat-bar b{font-size:14px;color:var(--c-ink)}
-.mini-chat-body{padding:20px 18px 22px;display:flex;flex-direction:column;gap:12px}
-.mini-bubble{font-size:14.5px;line-height:1.55;color:var(--c-ink);background:var(--c-sand);border-radius:14px;padding:12px 16px;max-width:88%}
-.mini-bubble.user{background:var(--c-ink);color:var(--c-paper);align-self:flex-end}
-.mini-chip{align-self:flex-start;font-size:12px;font-weight:600;color:var(--c-verified-dark);background:color-mix(in srgb,var(--c-verified) 14%,var(--c-paper));border-radius:999px;padding:5px 12px}
-.team-bubble-strip{margin-top:56px;text-align:center}
-.team-bubble-row{display:flex;justify-content:center;align-items:flex-start;gap:26px;flex-wrap:wrap}
-.team-bubble-row img{border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:top center;border:3px solid var(--c-paper);box-shadow:0 18px 36px -18px rgba(14,72,84,.45);opacity:0;transform:scale(.4);transition:opacity .55s ease calc(var(--i)*.09s),transform .7s cubic-bezier(.2,1.4,.3,1) calc(var(--i)*.09s)}
-.team-bubble-row img.in{opacity:1;transform:scale(1)}
-.team-bubble-note{margin-top:22px;font-size:15px;color:var(--c-ink-80);opacity:0;transition:opacity .7s ease .5s}
-.team-bubble-note.in{opacity:1}
 .reality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .reality-panel{opacity:0;transform:translateY(26px);transition:opacity .7s ease calc(var(--i)*.14s),transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*.14s)}
 .reality-panel.in{opacity:1;transform:none}
@@ -2857,40 +2845,44 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </section>
 
   <div class="wrap">
-    <section class="story-band">
+    <section class="statement">
       <div class="wrap">
-        <span class="story-kicker" data-reveal>The problem</span>
-        <h2 class="story-q" data-reveal>Why isn't course completion enough?</h2><p class="story-sub" data-reveal>Static, one-size-fits-all content can't tell you who's actually struggling until it's too late to help.</p>
-        <div class="story-list">
-        <div class="story-item" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>The remediation gap is invisible</h3><p>Student struggle usually doesn't surface until the first major assessment. By midterm, they're already a DFW risk and a loss of tuition revenue.</p></div>
+        <h2 data-reveal>Why isn't course completion enough?</h2><p class="statement-sub" data-reveal>Static, one-size-fits-all content can't tell you who's actually struggling until it's too late to help.</p>
+        <div class="prob-row">
+        <div data-reveal style="--i:0">
+          <h3>The remediation gap is invisible</h3>
+          <p>Student struggle usually doesn't surface until the first major assessment. By midterm, they're already a DFW risk and a loss of tuition revenue.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>One-size-fits-all wastes time</h3><p>Static course delivery can't adapt to what a student already knows or where they're actually stuck.</p></div>
+        <div data-reveal style="--i:1">
+          <h3>One-size-fits-all wastes time</h3>
+          <p>Static course delivery can't adapt to what a student already knows or where they're actually stuck.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Faculty can't scale attention</h3><p>Every student needs real-time insight into their gaps, but no instructor can give that by hand across a full course load.</p></div>
-        </div>
-        </div>
-        <span class="story-kicker solution" data-reveal>With Skillwell</span>
-        <h2 class="story-q" data-reveal>Convert existing course content rapidly with AI.</h2><p class="story-sub" data-reveal>Using an AI-powered extract, transform, and load process, your team turns existing materials into an adaptive, immersive environment.</p>
-        <div class="story-list">
-        <div class="story-item solution" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Turn content into practice</h3><p>AI converts your existing materials into branching, scenario-based simulations, especially useful for business, healthcare, nursing, and other career-oriented programs.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Personalize every pathway</h3><p>Students skip what they already know and get real-time remediation exactly where they're struggling.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Give faculty real insight</h3><p>Every interaction feeds faculty a live view of who's on track and who needs intervention, before the midterm.</p></div>
+        <div data-reveal style="--i:2">
+          <h3>Faculty can't scale attention</h3>
+          <p>Every student needs real-time insight into their gaps, but no instructor can give that by hand across a full course load.</p>
         </div>
         </div>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>Convert existing course content rapidly with AI.</h2><p>Using an AI-powered extract, transform, and load process, your team turns existing materials into an adaptive, immersive environment.</p>
+      </div>
+      <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
+      <div class="gallery-row">
+        <figure class="gallery-card" data-reveal style="--i:0">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Turn content into practice</span></div>
+          <figcaption>AI converts your existing materials into branching, scenario-based simulations, especially useful for business, healthcare, nursing, and other career-oriented programs.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:1">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Personalize every pathway</span></div>
+          <figcaption>Students skip what they already know and get real-time remediation exactly where they're struggling.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:2">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Give faculty real insight</span></div>
+          <figcaption>Every interaction feeds faculty a live view of who's on track and who needs intervention, before the midterm.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -3037,40 +3029,44 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </section>
 
   <div class="wrap">
-    <section class="story-band">
+    <section class="statement">
       <div class="wrap">
-        <span class="story-kicker" data-reveal>The problem</span>
-        <h2 class="story-q" data-reveal>What do you do when training is mandatory, audits are real, and skills have to be proven?</h2><p class="story-sub" data-reveal>Your workforce needs to be ready. Your organization needs the proof.</p>
-        <div class="story-list">
-        <div class="story-item" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Compliance risk</h3><p>Without verified skills, incidents, customer complaints, and audits can expose critical training gaps.</p></div>
+        <h2 data-reveal>What do you do when training is mandatory, audits are real, and skills have to be proven?</h2><p class="statement-sub" data-reveal>Your workforce needs to be ready. Your organization needs the proof.</p>
+        <div class="prob-row">
+        <div data-reveal style="--i:0">
+          <h3>Compliance risk</h3>
+          <p>Without verified skills, incidents, customer complaints, and audits can expose critical training gaps.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>High turnover</h3><p>Constant hiring puts pressure on L&amp;D teams to onboard employees faster without compromising training quality.</p></div>
+        <div data-reveal style="--i:1">
+          <h3>High turnover</h3>
+          <p>Constant hiring puts pressure on L&amp;D teams to onboard employees faster without compromising training quality.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Unverified skills</h3><p>Completion records show who finished training, not who can apply critical skills on the job.</p></div>
-        </div>
-        </div>
-        <span class="story-kicker solution" data-reveal>With Skillwell</span>
-        <h2 class="story-q" data-reveal>How does Skillwell build and verify frontline skills?</h2><p class="story-sub" data-reveal>Three connected capabilities to build mandatory critical skills, accelerate onboarding, and prove workforce competency at scale.</p>
-        <div class="story-list">
-        <div class="story-item solution" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Practice before it gets real</h3><p>Prepare frontline employees for high-stakes, hands-on situations before they happen on the job. Merck delivered mandatory compliance training 15x faster than instructor-led training.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Less time, more relevant learning</h3><p>Skip what employees already know, or train on every mandatory step when the regulation requires it. AstraZeneca reduced compliance training time by up to 30%.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Know who's ready, have the proof</h3><p>Capture competency data across roles and locations so managers have evidence, not just completion records, to support compliance and audits.</p></div>
+        <div data-reveal style="--i:2">
+          <h3>Unverified skills</h3>
+          <p>Completion records show who finished training, not who can apply critical skills on the job.</p>
         </div>
         </div>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>How does Skillwell build and verify frontline skills?</h2><p>Three connected capabilities to build mandatory critical skills, accelerate onboarding, and prove workforce competency at scale.</p>
+      </div>
+      <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
+      <div class="gallery-row">
+        <figure class="gallery-card" data-reveal style="--i:0">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Practice before it gets real</span></div>
+          <figcaption>Prepare frontline employees for high-stakes, hands-on situations before they happen on the job. Merck delivered mandatory compliance training 15x faster than instructor-led training.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:1">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Less time, more relevant learning</span></div>
+          <figcaption>Skip what employees already know, or train on every mandatory step when the regulation requires it. AstraZeneca reduced compliance training time by up to 30%.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:2">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Know who's ready, have the proof</span></div>
+          <figcaption>Capture competency data across roles and locations so managers have evidence, not just completion records, to support compliance and audits.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -3207,40 +3203,44 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </section>
 
   <div class="wrap">
-    <section class="story-band">
+    <section class="statement">
       <div class="wrap">
-        <span class="story-kicker" data-reveal>The problem</span>
-        <h2 class="story-q" data-reveal>Why isn't passing the exam enough?</h2><p class="story-sub" data-reveal>A credential needs to mean something concrete to the employers who rely on it.</p>
-        <div class="story-list">
-        <div class="story-item" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Exams test memory, not readiness</h3><p>Multiple choice can confirm someone studied. It can't confirm they can actually do the job.</p></div>
+        <h2 data-reveal>Why isn't passing the exam enough?</h2><p class="statement-sub" data-reveal>A credential needs to mean something concrete to the employers who rely on it.</p>
+        <div class="prob-row">
+        <div data-reveal style="--i:0">
+          <h3>Exams test memory, not readiness</h3>
+          <p>Multiple choice can confirm someone studied. It can't confirm they can actually do the job.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Renewal is a paperwork exercise</h3><p>Continuing education credits get logged, but nobody's verifying the skill actually held up.</p></div>
+        <div data-reveal style="--i:1">
+          <h3>Renewal is a paperwork exercise</h3>
+          <p>Continuing education credits get logged, but nobody's verifying the skill actually held up.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Members expect more for their dues</h3><p>A credential needs to signal real competence to employers, not just a line on a certificate.</p></div>
-        </div>
-        </div>
-        <span class="story-kicker solution" data-reveal>With Skillwell</span>
-        <h2 class="story-q" data-reveal>Verify the skill behind the credential.</h2><p class="story-sub" data-reveal>Build the competency model once, then simulate and verify it at scale.</p>
-        <div class="story-list">
-        <div class="story-item solution" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Practice the real scenario</h3><p>Build realistic, scenario-based practice around your actual competency model, not just test questions.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Close gaps before the exam</h3><p>Members focus their study time on exactly the areas where they're not yet ready.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Issue a verified credential</h3><p>Give employers and members a verified competency record behind every certification.</p></div>
+        <div data-reveal style="--i:2">
+          <h3>Members expect more for their dues</h3>
+          <p>A credential needs to signal real competence to employers, not just a line on a certificate.</p>
         </div>
         </div>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>Verify the skill behind the credential.</h2><p>Build the competency model once, then simulate and verify it at scale.</p>
+      </div>
+      <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
+      <div class="gallery-row">
+        <figure class="gallery-card" data-reveal style="--i:0">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Practice the real scenario</span></div>
+          <figcaption>Build realistic, scenario-based practice around your actual competency model, not just test questions.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:1">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Close gaps before the exam</span></div>
+          <figcaption>Members focus their study time on exactly the areas where they're not yet ready.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:2">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Issue a verified credential</span></div>
+          <figcaption>Give employers and members a verified competency record behind every certification.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -3386,40 +3386,44 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </section>
 
   <div class="wrap">
-    <section class="story-band">
+    <section class="statement">
       <div class="wrap">
-        <span class="story-kicker" data-reveal>The problem</span>
-        <h2 class="story-q" data-reveal>Your current training isn't meeting the challenge.</h2>
-        <div class="story-list">
-        <div class="story-item" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>One-size-fits-all puts you at risk</h3><p>Traditional, generic training fails to address individual knowledge gaps, leaving you exposed to compliance failures and regulatory risk.</p></div>
+        <h2 data-reveal>Your current training isn't meeting the challenge.</h2>
+        <div class="prob-row">
+        <div data-reveal style="--i:0">
+          <h3>One-size-fits-all puts you at risk</h3>
+          <p>Traditional, generic training fails to address individual knowledge gaps, leaving you exposed to compliance failures and regulatory risk.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Compliance burden slows you down</h3><p>Mandatory GxP and compliance training is a time-consuming burden, pulling scientific and commercial teams away from high-value work.</p></div>
+        <div data-reveal style="--i:1">
+          <h3>Compliance burden slows you down</h3>
+          <p>Mandatory GxP and compliance training is a time-consuming burden, pulling scientific and commercial teams away from high-value work.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Field teams struggle to apply knowledge</h3><p>Your commercial teams can pass a product quiz but lack the confidence to handle complex questions from healthcare professionals.</p></div>
-        </div>
-        </div>
-        <span class="story-kicker solution" data-reveal>With Skillwell</span>
-        <h2 class="story-q" data-reveal>The modern way to build a world-class team.</h2>
-        <div class="story-list">
-        <div class="story-item solution" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Accelerate time to competency</h3><p>Use our adaptive platform to rapidly ensure tens of thousands of learners are verifiably competent in required compliance areas.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Cut mandatory training time</h3><p>Reclaim thousands of hours. Your team tests out of known compliance material, focusing only on their knowledge gaps.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Master high-stakes conversations</h3><p>Let medical and commercial teams practice difficult questions from healthcare professionals in realistic, data-rich simulations.</p></div>
+        <div data-reveal style="--i:2">
+          <h3>Field teams struggle to apply knowledge</h3>
+          <p>Your commercial teams can pass a product quiz but lack the confidence to handle complex questions from healthcare professionals.</p>
         </div>
         </div>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>The modern way to build a world-class team.</h2>
+      </div>
+      <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
+      <div class="gallery-row">
+        <figure class="gallery-card" data-reveal style="--i:0">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Accelerate time to competency</span></div>
+          <figcaption>Use our adaptive platform to rapidly ensure tens of thousands of learners are verifiably competent in required compliance areas.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:1">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Cut mandatory training time</span></div>
+          <figcaption>Reclaim thousands of hours. Your team tests out of known compliance material, focusing only on their knowledge gaps.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:2">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Master high-stakes conversations</span></div>
+          <figcaption>Let medical and commercial teams practice difficult questions from healthcare professionals in realistic, data-rich simulations.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -3568,40 +3572,44 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </section>
 
   <div class="wrap">
-    <section class="story-band">
+    <section class="statement">
       <div class="wrap">
-        <span class="story-kicker" data-reveal>The problem</span>
-        <h2 class="story-q" data-reveal>Meeting the demands of a changing market.</h2>
-        <div class="story-list">
-        <div class="story-item" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>The pace of change is relentless</h3><p>The rapid pace of market and technology change puts constant pressure on your teams to adapt and build new skills just to stay ahead.</p></div>
+        <h2 data-reveal>Meeting the demands of a changing market.</h2>
+        <div class="prob-row">
+        <div data-reveal style="--i:0">
+          <h3>The pace of change is relentless</h3>
+          <p>The rapid pace of market and technology change puts constant pressure on your teams to adapt and build new skills just to stay ahead.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Scaling excellence is a challenge</h3><p>Replicating the skills and success of your top performers across the firm requires consistent practice on every project.</p></div>
+        <div data-reveal style="--i:1">
+          <h3>Scaling excellence is a challenge</h3>
+          <p>Replicating the skills and success of your top performers across the firm requires consistent practice on every project.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Learning competes with client work</h3><p>The tension between developing your people and serving clients is a core strategic challenge. Inefficient training takes valuable consultants away from billable work.</p></div>
-        </div>
-        </div>
-        <span class="story-kicker solution" data-reveal>With Skillwell</span>
-        <h2 class="story-q" data-reveal>The modern way to build a high-performing firm.</h2>
-        <div class="story-list">
-        <div class="story-item solution" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Continuously build expertise</h3><p>Rapidly deploy training on the latest market trends, technologies, and compliance issues.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Master high-stakes client skills</h3><p>Let your team practice and master client presentations, negotiations, and stakeholder management in realistic, immersive simulations.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Maximize your experts' time</h3><p>Empower senior talent to test out of known content, focusing development on strategic, high-value skills.</p></div>
+        <div data-reveal style="--i:2">
+          <h3>Learning competes with client work</h3>
+          <p>The tension between developing your people and serving clients is a core strategic challenge. Inefficient training takes valuable consultants away from billable work.</p>
         </div>
         </div>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>The modern way to build a high-performing firm.</h2>
+      </div>
+      <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
+      <div class="gallery-row">
+        <figure class="gallery-card" data-reveal style="--i:0">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Continuously build expertise</span></div>
+          <figcaption>Rapidly deploy training on the latest market trends, technologies, and compliance issues.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:1">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Master high-stakes client skills</span></div>
+          <figcaption>Let your team practice and master client presentations, negotiations, and stakeholder management in realistic, immersive simulations.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:2">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Maximize your experts' time</span></div>
+          <figcaption>Empower senior talent to test out of known content, focusing development on strategic, high-value skills.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -3748,40 +3756,44 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </section>
 
   <div class="wrap">
-    <section class="story-band">
+    <section class="statement">
       <div class="wrap">
-        <span class="story-kicker" data-reveal>The problem</span>
-        <h2 class="story-q" data-reveal>Traditional leadership training isn't preparing leaders for critical moments.</h2>
-        <div class="story-list">
-        <div class="story-item" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Generic training wastes senior time</h3><p>It forces every leader down the same path, regardless of what they already know or where they actually struggle.</p></div>
+        <h2 data-reveal>Traditional leadership training isn't preparing leaders for critical moments.</h2>
+        <div class="prob-row">
+        <div data-reveal style="--i:0">
+          <h3>Generic training wastes senior time</h3>
+          <p>It forces every leader down the same path, regardless of what they already know or where they actually struggle.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Leaders don't get to practice the hard part</h3><p>Most programs teach frameworks, not how to actually handle the high-stakes conversation or decision.</p></div>
+        <div data-reveal style="--i:1">
+          <h3>Leaders don't get to practice the hard part</h3>
+          <p>Most programs teach frameworks, not how to actually handle the high-stakes conversation or decision.</p>
         </div>
-        <div class="story-item" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>No way to measure readiness</h3><p>You're investing in leadership programs but can't objectively measure which leaders are ready for the next challenge.</p></div>
-        </div>
-        </div>
-        <span class="story-kicker solution" data-reveal>With Skillwell</span>
-        <h2 class="story-q" data-reveal>The modern approach to developing effective leaders.</h2>
-        <div class="story-list">
-        <div class="story-item solution" data-reveal style="--i:0">
-          <span class="story-idx">01</span>
-          <div><h3>Personalized leadership journeys</h3><p>Our AI engine assesses each leader's current skills and delivers a unique, adaptive pathway focused on their specific development gaps.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:1">
-          <span class="story-idx">02</span>
-          <div><h3>Realistic high-impact practice</h3><p>Leaders apply their knowledge in immersive simulations of real-world business challenges, building confidence to lead under pressure.</p></div>
-        </div>
-        <div class="story-item solution" data-reveal style="--i:2">
-          <span class="story-idx">03</span>
-          <div><h3>Data-driven readiness insights</h3><p>Move beyond self-assessments. The platform provides objective, verifiable data on leadership competence.</p></div>
+        <div data-reveal style="--i:2">
+          <h3>No way to measure readiness</h3>
+          <p>You're investing in leadership programs but can't objectively measure which leaders are ready for the next challenge.</p>
         </div>
         </div>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>The modern approach to developing effective leaders.</h2>
+      </div>
+      <!-- gallery visuals: display-type on gradient now; product screenshots or agency art drop into .g-visual -->
+      <div class="gallery-row">
+        <figure class="gallery-card" data-reveal style="--i:0">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--p-c1),var(--c-ink))"><span>Personalized leadership journeys</span></div>
+          <figcaption>Our AI engine assesses each leader's current skills and delivers a unique, adaptive pathway focused on their specific development gaps.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:1">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-verified-dark),var(--c-ink))"><span>Realistic high-impact practice</span></div>
+          <figcaption>Leaders apply their knowledge in immersive simulations of real-world business challenges, building confidence to lead under pressure.</figcaption>
+        </figure>
+        <figure class="gallery-card" data-reveal style="--i:2">
+          <div class="g-visual" style="background:linear-gradient(160deg,var(--c-ink-80),var(--c-ink))"><span>Data-driven readiness insights</span></div>
+          <figcaption>Move beyond self-assessments. The platform provides objective, verifiable data on leadership competence.</figcaption>
+        </figure>
       </div>
     </section>
 
