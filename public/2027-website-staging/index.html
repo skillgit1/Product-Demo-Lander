@@ -1064,23 +1064,26 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </div>
 </section>
 
-<!-- TRY SKILLWELL — full-bleed preview; the whole panel opens tryskillwell.com in a new tab -->
+<!-- TRY SKILLWELL EMBED — boxed panel, interactive -->
 <section>
   <div class="wrap">
     <div class="section-head">
       <h2>Try a preview of Skillwell.</h2>
       <p>Personalize your learning map, test a branching simulation, and experience what a learner sees.</p>
     </div>
+    <div class="embed-panel">
+      <iframe
+        src="https://tryskillwell.com/?utm_source=embed&utm_medium=iframe"
+        title="Skillwell interactive product demo"
+        loading="lazy"
+        allow="fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        style="display:block;width:100%;max-width:1200px;height:clamp(560px,80vh,820px);margin:0 auto;border:0;border-radius:12px;box-shadow:0 12px 40px rgba(16,41,46,.2);background:#f6f7f8;">
+        <a href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open the Skillwell demo</a>
+      </iframe>
+      <p class="embed-fallback">Embed not loading? <a href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    </div>
   </div>
-  <a class="tryfull" href="https://tryskillwell.com/?utm_source=preview" target="_blank" rel="noopener" aria-label="Open the Skillwell interactive demo in a new tab">
-    <iframe
-      src="https://tryskillwell.com/?utm_source=embed&utm_medium=iframe"
-      title="Skillwell interactive product demo"
-      loading="lazy"
-      tabindex="-1"
-      referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <span class="tryfull-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open the full demo</span>
-  </a>
 </section>
 
 <!-- LOOP -->
