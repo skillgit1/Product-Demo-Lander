@@ -215,6 +215,15 @@ section{padding:96px 0}
 
 /* tryskillwell embed placeholder */
 .embed-panel{background:var(--c-ink);border-radius:16px;padding:14px;box-shadow:0 50px 80px -40px rgba(14,72,84,.5)}
+.demo-window{border-radius:16px;overflow:hidden;border:1px solid var(--c-mist-soft);box-shadow:0 40px 80px -36px rgba(14,72,84,.45);background:var(--c-paper)}
+.demo-window-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--c-mist-soft);background:var(--c-paper)}
+.dwb-dots{display:inline-flex;gap:6px}
+.dwb-dots i{width:10px;height:10px;border-radius:50%;background:var(--c-mist-soft)}
+.dwb-url{flex:1;text-align:center;font-family:var(--font-body);font-size:13px;color:var(--c-mist);background:#F5F6F4;border-radius:999px;padding:6px 0;max-width:320px;margin:0 auto}
+.dwb-open{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--c-ink-80);text-decoration:none;flex:none}
+.dwb-open:hover{color:var(--c-verified-dark)}
+.demo-window iframe{display:block;width:100%;height:clamp(540px,74vh,780px);border:0;background:#f6f7f8}
+@media (max-width:700px){.dwb-url{display:none}}
 .embed-full-section{padding:56px 0 0}
 .embed-full{position:relative;width:100%}
 .embed-full iframe{display:block;width:100%;height:clamp(560px,80vh,840px);border:0;background:#f6f7f8}
@@ -1064,24 +1073,25 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </div>
 </section>
 
-<!-- TRY SKILLWELL EMBED — boxed panel, interactive -->
+<!-- TRY SKILLWELL EMBED — browser-window frame, interactive -->
 <section>
   <div class="wrap">
     <div class="section-head">
       <h2>Try a preview of Skillwell.</h2>
       <p>Personalize your learning map, test a branching simulation, and experience what a learner sees.</p>
     </div>
-    <div class="embed-panel">
+    <div class="demo-window">
+      <div class="demo-window-bar">
+        <span class="dwb-dots"><i></i><i></i><i></i></span>
+        <span class="dwb-url">tryskillwell.com</span>
+        <a class="dwb-open" href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open in a new tab<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
       <iframe
         src="https://tryskillwell.com/?utm_source=embed&utm_medium=iframe"
         title="Skillwell interactive product demo"
         loading="lazy"
         allow="fullscreen"
-        referrerpolicy="strict-origin-when-cross-origin"
-        style="display:block;width:100%;max-width:1200px;height:clamp(560px,80vh,820px);margin:0 auto;border:0;border-radius:12px;box-shadow:0 12px 40px rgba(16,41,46,.2);background:#f6f7f8;">
-        <a href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open the Skillwell demo</a>
-      </iframe>
-      <p class="embed-fallback">Embed not loading? <a href="https://tryskillwell.com/?utm_source=embed" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </section>
