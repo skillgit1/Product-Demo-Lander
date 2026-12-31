@@ -359,6 +359,7 @@ section{padding:96px 0}
 .chat-card[data-engine="claude"]{--eng-bg:#FFFFFF;--eng-fg:#2D2A26;--eng-accent:#D97757;--eng-userbg:#F0EEE5;--eng-line:rgba(45,42,38,.1)}
 .chat-card[data-engine="chatgpt"]{--eng-bg:#FFFFFF;--eng-fg:#0D0D0D;--eng-accent:#2563EB;--eng-userbg:#E8F0FE;--eng-line:rgba(0,0,0,.1)}
 .chat-card[data-engine="gemini"]{--eng-bg:linear-gradient(180deg,#F3F7FF,#FFFFFF 140px);--eng-fg:#1F1F1F;--eng-accent:#4C8DFF;--eng-userbg:#EBE9F5;--eng-line:rgba(31,31,31,.08)}
+.chat-card[data-engine="grok"]{--eng-bg:#FFFFFF;--eng-fg:#141414;--eng-accent:#141414;--eng-userbg:#F2F2F2;--eng-line:rgba(0,0,0,.12)}
 .chat-card{background:var(--eng-bg)}
 .chat-winbar{display:flex;align-items:center;gap:9px;padding:14px 20px;border-bottom:1px solid var(--eng-line)}
 .chat-winbar .wb-mark{width:18px;height:18px;flex:none;display:flex;align-items:center;justify-content:center}
@@ -373,7 +374,12 @@ section{padding:96px 0}
 .chat-tool .ct-chevron{margin-left:2px;opacity:.7}
 .chat-bubble{border-radius:4px 14px 14px 14px;padding:0;font-size:15.5px;line-height:1.5;flex:1;color:var(--eng-fg);font-family:var(--font-body)}
 .chat-bubble.user-bubble{background:var(--eng-userbg);border:none;border-radius:18px 18px 4px 18px;padding:12px 18px;flex:none;max-width:78%}
-.chat-inputbar{margin:0 20px 20px;border:1.5px solid var(--eng-line);border-radius:999px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;color:var(--eng-fg);opacity:.5;font-size:13.5px;font-family:var(--font-body)}
+.chat-inputbar{margin:0 20px 20px;border:1.5px solid var(--eng-line);border-radius:999px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--eng-fg);opacity:.72;font-size:13.5px;font-family:var(--font-body)}
+.ci-left{display:flex;align-items:center;min-width:0;overflow:hidden}
+.ci-text{white-space:nowrap}
+.ci-caret{flex:none;display:inline-block;width:1.5px;height:15px;background:currentColor;margin-left:3px;animation:ciBlink 1.06s steps(2,start) infinite}
+@keyframes ciBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ci-caret{animation:none}}
 .chat-cta{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:12px;background:var(--c-verified);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
 .try-copy p.lede{color:var(--c-mist-soft);font-size:17px;max-width:48ch;margin:18px 0 28px}
 
@@ -391,14 +397,56 @@ section{padding:96px 0}
 .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;width:100%;align-items:start}
 @media (max-width:900px){.faq-list{grid-template-columns:1fr}}
 .newsletter-band{background:var(--c-ink);padding:72px 0}
-.newsletter-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.newsletter-kicker{display:inline-block;font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-lime);margin-bottom:12px}
-.newsletter-copy h2{color:var(--c-paper);margin-bottom:10px}
-.newsletter-copy p{color:var(--c-mist-soft);font-size:16px;max-width:44ch}
-.newsletter-mock{display:flex;gap:10px;background:var(--c-paper);border-radius:999px;padding:6px 6px 6px 22px;align-items:center;max-width:460px;margin-left:auto}
-.newsletter-mock span{flex:1;color:var(--c-mist);font-size:15px}
-.newsletter-mock button{flex:none;border:0;border-radius:999px;background:var(--c-verified-dark);color:var(--c-paper);font-family:var(--font-body);font-weight:600;font-size:15px;padding:12px 26px;cursor:pointer}
-@media (max-width:900px){.newsletter-inner{grid-template-columns:1fr;gap:28px}.newsletter-mock{margin-left:0}}
+.newsletter-kicker{display:inline-block;font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-lime)}
+.skr-card{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;background:linear-gradient(135deg,#10505D 0%,#06282F 70%);border-radius:28px;padding:60px 64px;overflow:hidden}
+.skr-card::before{content:'';position:absolute;inset:0;background:radial-gradient(520px 320px at 76% 28%,rgba(201,243,41,.15),transparent 70%);pointer-events:none}
+.skr-copy{position:relative;z-index:2}
+.skr-copy h2{color:var(--c-paper);margin:12px 0 12px}
+.skr-copy > p{color:var(--c-mist-soft);font-size:16px;max-width:46ch}
+.skr-form{display:flex;gap:8px;margin-top:28px;max-width:440px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.skr-form:focus-within{border-color:var(--c-lime);background:rgba(255,255,255,.09);box-shadow:0 0 0 5px rgba(201,243,41,.12)}
+.skr-form input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--c-paper);font-family:var(--font-body);font-size:15px;padding:10px 4px 10px 18px}
+.skr-form input::placeholder{color:var(--c-mist)}
+.skr-form button{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--c-lime);color:var(--c-ink);font-family:var(--font-body);font-weight:700;font-size:14.5px;padding:12px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.skr-form button svg{transition:transform .2s ease}
+.skr-form button:hover svg{transform:translateX(3px)}
+.skr-note{display:block;margin-top:12px;font-size:12.5px;color:var(--c-mist)}
+.skr-visual{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:320px;perspective:1100px}
+.skr-sheet{position:absolute;width:200px;height:264px;background:#F7F6F1;border-radius:6px;transform:rotate(9deg) translate(78px,14px);box-shadow:0 24px 50px -24px rgba(0,0,0,.55);padding:22px 18px;display:flex;flex-direction:column;gap:9px}
+.skr-sheet i{display:block;height:7px;border-radius:4px;background:#DEDBD0}
+.skr-sheet i:nth-child(1){width:62%;height:10px;background:#0E4854}
+.skr-sheet i:nth-child(4){width:48%}
+.skr-sheet i:nth-child(6){width:72%}
+.skr-book{position:relative;width:230px;aspect-ratio:17/22;transform:rotateY(-17deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);border-radius:4px 10px 10px 4px;box-shadow:-30px 36px 60px -26px rgba(0,0,0,.65)}
+.skr-card:hover .skr-book{transform:rotateY(-8deg) rotateX(2deg)}
+.skr-pages{position:absolute;top:3px;bottom:3px;right:-7px;width:7px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(180deg,#FFFFFF 0 2px,#DDD9CC 2px 3px)}
+.skr-cover{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:linear-gradient(160deg,#F6F3EA 0%,#EFE8D7 100%);padding:26px 24px 22px;display:flex;flex-direction:column;overflow:hidden}
+.skr-cover::before{content:'';position:absolute;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,rgba(14,72,84,.3),transparent)}
+.skr-vol{font-family:var(--font-body);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-verified-dark)}
+.skr-cover strong{font-family:var(--font-display);font-weight:600;font-size:35px;line-height:1.04;color:var(--c-ink);margin-top:10px}
+.skr-cover-chart{display:flex;align-items:flex-end;gap:7px;height:62px;margin-top:auto;margin-bottom:16px}
+.skr-cover-chart i{flex:1;border-radius:3px 3px 0 0;background:rgba(14,72,84,.16);height:var(--h)}
+.skr-cover-chart i.hi{background:var(--c-verified)}
+.skr-cover-chart i.top{background:#AFCC2A}
+.skr-brand{font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--c-verified-dark)}
+.skr-chip{position:absolute;left:0;bottom:1%;background:var(--c-lime);color:var(--c-ink);font-family:var(--font-body);font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:999px;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);animation:skrFloat 5.5s ease-in-out infinite}
+@keyframes skrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.skr-chip{animation:none}}
+@media (max-width:900px){.skr-card{grid-template-columns:1fr;padding:36px 22px 44px;gap:34px}.skr-visual{min-height:270px;order:-1}.skr-book{width:182px}.skr-sheet{width:158px;height:210px;transform:rotate(9deg) translate(60px,10px)}.skr-form{max-width:none}.skr-form button{padding:12px 16px}.skr-chip{left:0;bottom:2%}}
+/* latest-post banner on Resources: in HubSpot this is fed by blog_recent_posts, never edited by hand */
+.latest-banner{display:flex;align-items:center;gap:14px;margin-top:28px;padding:8px 20px 8px 8px;border:1.5px solid rgba(14,72,84,.18);border-radius:999px;text-decoration:none;color:var(--c-ink);background:var(--c-paper);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.latest-banner:hover{border-color:var(--c-ink);transform:translateY(-2px);box-shadow:0 18px 34px -22px rgba(14,72,84,.45)}
+.lb-thumb{position:relative;flex:none;width:76px;height:48px;border-radius:999px;overflow:hidden}
+.lb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-fallback{display:none;position:absolute;inset:0;background:linear-gradient(135deg,var(--c-verified-dark),var(--c-ink));color:var(--c-lime);font-family:var(--font-display);font-weight:700;font-size:17px;align-items:center;justify-content:center}
+.latest-banner.no-img .lb-fallback{display:flex}
+.lb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lb-kicker{font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-verified-dark)}
+.lb-title{font-family:var(--font-body);font-weight:600;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-cta{flex:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body);font-weight:700;font-size:13.5px;color:var(--c-verified-dark)}
+.lb-cta svg{transition:transform .2s ease}
+.latest-banner:hover .lb-cta svg{transform:translateX(3px)}
+@media (max-width:700px){.latest-banner{border-radius:18px;flex-wrap:wrap;padding:10px 14px 12px 10px}.lb-title{white-space:normal}.lb-cta{display:none}}
 .faq-item{border-bottom:1px solid var(--c-mist-soft)}
 .faq-item summary{list-style:none;cursor:pointer;padding:22px 2px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--c-ink)}
 .faq-item summary::-webkit-details-marker{display:none}
@@ -1089,6 +1137,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
           <span class="ha-chip" title="Claude"><svg width="15" height="15" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></span>
           <span class="ha-chip" title="ChatGPT"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#0D0D0D"/></svg></span>
           <span class="ha-chip" title="Gemini"><svg width="15" height="15" viewBox="0 0 24 24"><defs><linearGradient id="gemGrad3" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#D86BE0"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad3)"/></svg></span>
+          <span class="ha-chip" title="Grok"><svg width="15" height="15" viewBox="0 0 34 33"><path d="M13.2371 21.0407L24.3186 12.8506C24.8619 12.4491 25.6384 12.6057 25.8973 13.2294C27.2597 16.5185 26.651 20.4712 23.9403 23.1851C21.2297 25.8989 17.4581 26.4941 14.0108 25.1386L10.2449 26.8843C15.6463 30.5806 22.2053 29.6665 26.304 25.5601C29.5551 22.3051 30.562 17.8683 29.6205 13.8673L29.629 13.8758C28.2637 7.99809 29.9647 5.64871 33.449 0.844576C33.5314 0.730667 33.6139 0.616757 33.6964 0.5L29.1113 5.09055V5.07631L13.2343 21.0436" fill="#0D0D0D"/><path d="M10.9503 23.0313C7.07343 19.3235 7.74185 13.5853 11.0498 10.2763C13.4959 7.82722 17.5036 6.82767 21.0021 8.2971L24.7595 6.55998C24.0826 6.07017 23.215 5.54334 22.2195 5.17313C17.7198 3.31926 12.3326 4.24192 8.67479 7.90126C5.15635 11.4239 4.0499 16.8403 5.94992 21.4622C7.36924 24.9165 5.04257 27.3598 2.69884 29.826C1.86829 30.7002 1.0349 31.5745 0.36364 32.5L10.9474 23.0341" fill="#0D0D0D"/></svg></span>
         </span>
       </a>
     </div>
@@ -1151,11 +1200,11 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
         <div class="uc-tagline"><span class="uc-industry">Higher education</span><h3>Econ 101 that adapts to every student</h3></div>
       </a>
       <a class="uc-card" href="#frontline" onclick="swGoto('frontline',event)" style="--uc1:#7a4a22;--uc2:#0a3741;--d:-2.4s">
-        <div class="uc-scene"><img class="uc-video" alt="Skillwell Frontline workforce simulation preview" loading="lazy"></div>
+        <div class="uc-scene"><video class="uc-video" src="media/frontline-loop.mp4" aria-label="Skillwell frontline training video loop" autoplay loop muted playsinline></video></div>
         <div class="uc-tagline"><span class="uc-industry">Frontline workforce</span><h3>De-escalating an angry customer at the counter</h3></div>
       </a>
       <a class="uc-card" href="#associations" onclick="swGoto('associations',event)" style="--uc1:#1d5c82;--uc2:#0a3741;--d:-5.1s">
-        <div class="uc-scene"><img class="uc-video" data-gif="learning-map" alt="Skillwell Professional associations simulation preview" loading="lazy"></div>
+        <div class="uc-scene"><video class="uc-video" src="media/membership-loop.mp4" aria-label="Skillwell professional associations training video loop" autoplay loop muted playsinline></video></div>
         <div class="uc-tagline"><span class="uc-industry">Professional associations</span><h3>Certification exam readiness for members</h3></div>
       </a>
       <a class="uc-card" href="#life-sciences" onclick="swGoto('life-sciences',event)" style="--uc1:#2a7050;--uc2:#0a3741;--d:-1.2s">
@@ -1411,7 +1460,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   <div class="wrap try-grid">
     <div class="try-copy">
       <h2>Skillwell works where you do.</h2>
-      <p class="lede">Once training is deployed to your team or students, ask Claude, ChatGPT, or Gemini to launch a simulation, pull a skill report, or check who's job-ready. Skillwell does the work and hands back the result.</p>
+      <p class="lede">Once training is deployed to your team or students, ask Claude, ChatGPT, Gemini, or Grok to launch a simulation, pull a skill report, or check who's job-ready. Skillwell does the work and hands back the result.</p>
       <div class="hero-ctas">
         <a href="#demo" class="btn btn-primary on-dark">Book a demo</a>
         <a href="https://tryskillwell.com" target="_blank" rel="noopener" class="btn btn-ghost on-dark">Try Skillwell</a>
@@ -1430,6 +1479,10 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
         <button class="engine-tab" role="tab" aria-selected="false" style="--eng-bg:#fff;--eng-fg:#1F1F1F">
           <svg width="13" height="13" viewBox="0 0 24 24"><defs><linearGradient id="gemGrad" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#D86BE0"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad)"/></svg>
           Gemini
+        </button>
+        <button class="engine-tab" role="tab" aria-selected="false" style="--eng-bg:#1B1B1B;--eng-fg:#ECECEC">
+          <svg width="13" height="13" viewBox="0 0 34 33" fill="currentColor"><path d="M13.2371 21.0407L24.3186 12.8506C24.8619 12.4491 25.6384 12.6057 25.8973 13.2294C27.2597 16.5185 26.651 20.4712 23.9403 23.1851C21.2297 25.8989 17.4581 26.4941 14.0108 25.1386L10.2449 26.8843C15.6463 30.5806 22.2053 29.6665 26.304 25.5601C29.5551 22.3051 30.562 17.8683 29.6205 13.8673L29.629 13.8758C28.2637 7.99809 29.9647 5.64871 33.449 0.844576C33.5314 0.730667 33.6139 0.616757 33.6964 0.5L29.1113 5.09055V5.07631L13.2343 21.0436"/><path d="M10.9503 23.0313C7.07343 19.3235 7.74185 13.5853 11.0498 10.2763C13.4959 7.82722 17.5036 6.82767 21.0021 8.2971L24.7595 6.55998C24.0826 6.07017 23.215 5.54334 22.2195 5.17313C17.7198 3.31926 12.3326 4.24192 8.67479 7.90126C5.15635 11.4239 4.0499 16.8403 5.94992 21.4622C7.36924 24.9165 5.04257 27.3598 2.69884 29.826C1.86829 30.7002 1.0349 31.5745 0.36364 32.5L10.9474 23.0341"/></svg>
+          Grok
         </button>
       </div>
       <div class="chat-card" id="chatCard" data-engine="claude">
@@ -1453,7 +1506,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
             </div>
           </div>
         </div>
-        <div class="chat-inputbar">Reply to Claude…<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="chat-inputbar"><span class="ci-left"><span class="ci-text" id="ciText">Launch a de-escalation sim for the night shift team.</span><span class="ci-caret" aria-hidden="true"></span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
   </div>
@@ -1478,15 +1531,32 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
 
 <!-- THE SKILLS REPORT — newsletter opt-in, HubSpot form placeholder -->
 <section class="newsletter-band">
-  <div class="wrap newsletter-inner">
-    <div class="newsletter-copy">
-      <span class="newsletter-kicker">The Skills Report &middot; monthly</span>
-      <h2>Get the Skills Report.</h2>
-      <p>One short email a month: the skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
-    </div>
-    <div class="newsletter-form">
-      <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
-        <div class="newsletter-mock"><span>you@company.com</span><button type="button">Subscribe</button></div>
+  <div class="wrap">
+    <div class="skr-card">
+      <div class="skr-copy">
+        <span class="newsletter-kicker">The Skills Report &middot; monthly</span>
+        <h2>Get the Skills Report.</h2>
+        <p>One short email a month: the skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
+        <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
+          <form class="skr-form" onsubmit="return false">
+            <input type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email">
+            <button type="button">Subscribe<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <span class="skr-note">One email a month. No fluff. Unsubscribe anytime.</span>
+        </div>
+      </div>
+      <div class="skr-visual" aria-hidden="true">
+        <div class="skr-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="skr-book">
+          <div class="skr-cover">
+            <span class="skr-vol">Vol. 14 &middot; January 2027</span>
+            <strong>The<br>Skills<br>Report</strong>
+            <div class="skr-cover-chart"><i style="--h:32%"></i><i style="--h:48%"></i><i class="hi" style="--h:64%"></i><i style="--h:55%"></i><i class="top" style="--h:88%"></i></div>
+            <span class="skr-brand">Skillwell Research</span>
+          </div>
+          <div class="skr-pages"></div>
+        </div>
+        <div class="skr-chip">5M+ learners analyzed</div>
       </div>
     </div>
   </div>
@@ -4039,6 +4109,14 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <p>Blog posts, webinars, podcast episodes, and events from the Skillwell team, all in one place.</p>
     </div>
 
+    <!-- Latest-post banner. In HubL: blog_recent_posts drives title, url, and featured_image, with the designed
+         fallback below when a post has no featured image. Nothing here is ever updated by hand. -->
+    <a class="latest-banner" id="latestBanner" href="https://www.skillwell.com/resources/accreditation-innovation-modernization-webinar" target="_blank" rel="noopener">
+      <span class="lb-thumb"><img id="lbImg" src="https://www.skillwell.com/hubfs/HE-Webinar%20-%20Jan21-2027.png" alt="" onerror="document.getElementById('latestBanner').classList.add('no-img')"><span class="lb-fallback">S</span></span>
+      <span class="lb-main"><span class="lb-kicker">Latest from Skillwell</span><span class="lb-title" id="lbTitle">Accreditation, Innovation, and Modernization (AIM) Is Final. Now What?</span></span>
+      <span class="lb-cta">Read it<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
     <div class="res-search" style="margin-top:28px">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input type="text" placeholder="Search blogs, webinars, podcasts, and events" aria-label="Search resources">
@@ -4105,15 +4183,32 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </div>
   <!-- THE SKILLS REPORT — same newsletter opt-in as the homepage -->
   <section class="newsletter-band" style="margin-top:64px">
-    <div class="wrap newsletter-inner">
-      <div class="newsletter-copy">
-        <span class="newsletter-kicker">The Skills Report &middot; monthly</span>
-        <h2>Get the Skills Report.</h2>
-        <p>One short email a month: the skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
-      </div>
-      <div class="newsletter-form">
-        <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
-          <div class="newsletter-mock"><span>you@company.com</span><button type="button">Subscribe</button></div>
+    <div class="wrap">
+      <div class="skr-card">
+        <div class="skr-copy">
+          <span class="newsletter-kicker">The Skills Report &middot; monthly</span>
+          <h2>Get the Skills Report.</h2>
+          <p>One short email a month: the skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
+          <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
+            <form class="skr-form" onsubmit="return false">
+              <input type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email">
+              <button type="button">Subscribe<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </form>
+            <span class="skr-note">One email a month. No fluff. Unsubscribe anytime.</span>
+          </div>
+        </div>
+        <div class="skr-visual" aria-hidden="true">
+          <div class="skr-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="skr-book">
+            <div class="skr-cover">
+              <span class="skr-vol">Vol. 14 &middot; January 2027</span>
+              <strong>The<br>Skills<br>Report</strong>
+              <div class="skr-cover-chart"><i style="--h:32%"></i><i style="--h:48%"></i><i class="hi" style="--h:64%"></i><i style="--h:55%"></i><i class="top" style="--h:88%"></i></div>
+              <span class="skr-brand">Skillwell Research</span>
+            </div>
+            <div class="skr-pages"></div>
+          </div>
+          <div class="skr-chip">5M+ learners analyzed</div>
         </div>
       </div>
     </div>
@@ -4609,6 +4704,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <span class="bubble bubble-ic" data-reveal style="left:6%;top:18%;--i:0;width:64px;height:64px"><svg width="26" height="26" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg></span>
       <span class="bubble bubble-ic" data-reveal style="left:18%;top:62%;--i:1;width:56px;height:56px"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#0D0D0D"/></svg></span>
       <span class="bubble bubble-ic" data-reveal style="left:30%;top:10%;--i:2;width:52px;height:52px"><svg width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="gemGradInt" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#D86BE0"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGradInt)"/></svg></span>
+      <span class="bubble bubble-ic" data-reveal style="left:72%;top:6%;--i:14;width:56px;height:56px" title="Grok"><svg width="24" height="24" viewBox="0 0 34 33"><path d="M13.2371 21.0407L24.3186 12.8506C24.8619 12.4491 25.6384 12.6057 25.8973 13.2294C27.2597 16.5185 26.651 20.4712 23.9403 23.1851C21.2297 25.8989 17.4581 26.4941 14.0108 25.1386L10.2449 26.8843C15.6463 30.5806 22.2053 29.6665 26.304 25.5601C29.5551 22.3051 30.562 17.8683 29.6205 13.8673L29.629 13.8758C28.2637 7.99809 29.9647 5.64871 33.449 0.844576C33.5314 0.730667 33.6139 0.616757 33.6964 0.5L29.1113 5.09055V5.07631L13.2343 21.0436" fill="#0D0D0D"/><path d="M10.9503 23.0313C7.07343 19.3235 7.74185 13.5853 11.0498 10.2763C13.4959 7.82722 17.5036 6.82767 21.0021 8.2971L24.7595 6.55998C24.0826 6.07017 23.215 5.54334 22.2195 5.17313C17.7198 3.31926 12.3326 4.24192 8.67479 7.90126C5.15635 11.4239 4.0499 16.8403 5.94992 21.4622C7.36924 24.9165 5.04257 27.3598 2.69884 29.826C1.86829 30.7002 1.0349 31.5745 0.36364 32.5L10.9474 23.0341" fill="#0D0D0D"/></svg></span>
       <span class="bubble bubble-ic" data-reveal style="left:12%;top:42%;--i:3;width:62px;height:62px" title="Degreed"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAJFBMVEX5/P////////8AYuP///8AXePf6/wmdueVu/Nvoe5Iieq81fitBa4hAAAAA3RSTlP41uOvwDftAAAEvElEQVR4nO2a65LdIAiAbXO8v//7Vk3EGxCym52dzuifdtYoXxAQyFF/P786lNoAG2ADbIANsAE2wAbYABtgA2yADbABngEoU4ZiJvG5VwCM88EeaVjrXRwFqeg8zD2AeAAQkwCtdRaS/tE2uCZGuXCcU3nysCG+DaBi0FXCUQVZZ8qkcQc59xJA9Mco4dJDflPlrEYmD5kWRAAGE3+J8TEQk2lOoAQJgAmE+FMMOZnO4Z5AAuAY+fzQ/g0ANSggOwDzzvPkrQokAFY3AUfw3ofZ6K/Zw6ZJP0y+AfAJ4ODN7ywC4M/YZByYpcAIHtjA4NpueXvfvC6FpStgvWIDn48vEbBzKuNHDSTdjJHZ5NiQwsQ7XpDjUIr93e6z61m3BP90b/gouBLEobj9r+q3aR+OJl2H2JI3AGjxFo4m3VY2XVGyO+BrAOVKGt8eIr4p/qfl19AXAOY7obO9fCPB34Pk8J8DLFeSbhnBcCGWW1KKIAYw/Stent+FBTsfjeQmfABgFgl2lMDzfRcAsT2/ZBtLziKzRgnAnHJQR7w8hwWo5wDzmyXPI7ddsqN7a7wDQM6WU+ySH2KH9QBgifr356oeWiMHkMPuvJcg00XCFUNNA6jVpqTlBoZAmQIFgEZ9eYCVWyMBsFYCAo+aEabjw/WHAmCFSEgpibTyNSY65+cdcAQEYPG8epAXBS88V8kBqthpC7s6xAKQ3IirdXLqTTOomFJ2PGeHk5wWzwAmcMsvCotne7FkoreLR4IZwEvKMI25RErIbtnL4jFVnwAUV4eO+9j+JBav5RYaBoAthKeNkhYMHD1qt/h4BADFJl6TWu/S8EiHAJ5f1j3RQClFk4SYpZzOhYhZyEqTqF848okB8tXTRR6lUngh6uJRehhDVl7XIcg1YLHQqRzZrrl0ht58w74cQOcF2iEbfU6DJ+WTN0YUaqCPA+TdS7oKUw0bKKf5OJA2xzVF7DYNOl9obZbAR8KPqjqwzM2Hx0sd6BW1zaLn62i9DZVgt7k/gioXZ56VhACcymIBYie1UwZhtgPAfLDfBvBdt0YCcK+By8KEAElmBPt6B0A9ADhPvXZSqcjxEKBqgPECBc3beK7QHQ4xwlMj5OIA+FQ4IaGRyDBbsRF+LMHahjmO4ZF42aEWxC4BQH09+kRjfeOakPj7JecVtioJAai7eVKhYT5zNx4JMuCJeQIBiDUWUwoFJ2wP1GOjVGAWZgYAjosyar++TXUySgU1duvFsBAAuI7Wp4fNeisFT8RVAHFj1SpWG7bHsfQCAl//tjUyaNR3oNZD+DAA075QrPVHKxwHUVUFaxWtuiYTYlZodVzN8GwttMw0pZdQf8zmBKesg+sXtM8naQo5ILw/0CccZ47tnT8Tc+o0wXKuBc6XTN7S+TAHYMaURy/5v15T5iGjhwX9PqhfUx0SvkRDbc3w5RnCzAAwX2vpvfgvrESHi+yS4Z+kz9ensm/uGzPVqWP6hMZjjRau5YZ95C9LNN1fZDul6vrNQhu5HuYbVcgS9jMSD1Ac2YfkTXmUFtV9n6wsuVbcL5F9Lyi/TlEqE90/PawQPPmf/YxnA2yADbABNsAG2AAbYANsgA2wATbADwD8+eXxD1vI/yw+IvePAAAAAElFTkSuQmCC" alt="Degreed" style="width:32px;height:32px;object-fit:contain"></span>
       <span class="bubble bubble-ic" data-reveal style="left:26%;top:40%;--i:4;width:62px;height:62px" title="Articulate"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJ0lEQVRYhdXXO2tUQRQH8F8uy7KIBIsQROwUSSEiYqEWYiFiYSEWkg8gFoKNhYXYWQh2FsFCLMRC/ABWaZQgwUIsRHw2PgO+ikQNYV1jMVm8e+/s3sdmEQ+c4l7mnP//zMx5zJheSXAVE0Yjj3Fl0IIG3mB1RHo3C5gMHdOQ8s8JNDLfv3EWG0aE93FEfv9jGau4fhJHsB/bsQm/8AXPcR/38HP9KAaZwi0sK061z7hsnWpJA+fxowRwVj/g+DDgTdysAZzWNs7VAU8wM8DxEuaEY7kjlNiVPms7OFWVwMk1wxjwReEyZgnvwA0h6pjdrrLgG8X7wQL2lLCfFr+ss0pW3tMR4xUcLBsBzkR8dLCvyDARzjZrfK0COCF7HkT8zBQZTsinXBs7KxIgHEWWwAv5/tMjByJGr4qM+sik/F1YlilQ2UuxJeLotVBuq8o3fMr8axYRiLXh7zXACa092xMStAYRiIGN1ySQCClduCgt7yNrpoStqyqb5QtWIYGXWMz824rdNQgcVY+4WflMuF3RRxNPIn5WlQgmlr8dnKhA4FIf8FIEWngaMVzCsQLb7vwQa2SlCcBh8a7WxnWhMqbvTxOHxI+vFgG4MCCSjtAx5/BQGMPKDimlCSTCWQ7azkH6dU1rE+jKtDALVAF/JswOsUyok9ImhN14VwC8IExM3Qr4SGhAae2ZjKq+C1rYKwwW2/x9F7zFvPAmSJfzcflOuijV3P4ACmE1R8Vimt8AAAAASUVORK5CYII=" alt="Articulate" style="width:32px;height:32px;object-fit:contain"></span>
       <span class="bubble bubble-ic" data-reveal style="left:40%;top:58%;--i:5;width:62px;height:62px" title="Canvas"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAIVBMVEUGHDD////nIiqWn6ivISzs7e8+Hi/W2t13Hy0PJDefp693l3/EAAAATklEQVRIie3QMQ4AIQhEUWVHZL3/gTdgYis0W82vKHghoTXGcg3vKYDuERAQ/A4UMK0A8e7iAAuAPEAAqYLCBQ1gt/13eitmEyS+xNjuA0peAaPMAk1hAAAAAElFTkSuQmCC" alt="Canvas" style="width:32px;height:32px;object-fit:contain"></span>
@@ -4630,7 +4726,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <div>
         <span class="story-kicker" data-reveal>MCP</span>
         <h2 class="story-q" data-reveal>Ask your assistant. Skillwell does the work.</h2>
-        <p class="story-sub" data-reveal>Once training is deployed, ask Claude, ChatGPT, or Gemini to launch a simulation, pull a skill report, or check who's job-ready. Skillwell hands back the result.</p>
+        <p class="story-sub" data-reveal>Once training is deployed, ask Claude, ChatGPT, Gemini, or Grok to launch a simulation, pull a skill report, or check who's job-ready. Skillwell hands back the result.</p>
         <div class="hero-ctas" style="margin-top:26px">
           <a href="#demo" class="btn btn-primary on-dark" onclick="swGoto('demo',event)">Book a demo</a>
           <a href="https://tryskillwell.com" target="_blank" rel="noopener" class="btn btn-ghost on-dark">Try Skillwell</a>
@@ -4738,10 +4834,10 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       </details>
       <details class="faq-item">
         <summary>Does Skillwell work with AI assistants?</summary>
-        <p>Yes. Through MCP, teams can ask Claude, ChatGPT, or Gemini to launch a simulation, pull a skill report, or check who is job-ready, and Skillwell hands back the result.</p>
+        <p>Yes. Through MCP, teams can ask Claude, ChatGPT, Gemini, or Grok to launch a simulation, pull a skill report, or check who is job-ready, and Skillwell hands back the result.</p>
       </details>
       </div>
-      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which LMS platforms does Skillwell integrate with?", "acceptedAnswer": {"@type": "Answer", "text": "Skillwell connects to major LMS and LXP platforms including Canvas, Blackboard, Moodle, D2L Brightspace, Docebo, Cornerstone, Degreed, Workday, and SAP SuccessFactors, plus the LTI 1.3, SCORM, and xAPI standards."}}, {"@type": "Question", "name": "Can learners launch Skillwell from our existing systems?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Single sign-on and deep linking mean learners never leave your system of record, and grades and verified skill records flow back automatically."}}, {"@type": "Question", "name": "Does Skillwell work with AI assistants?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Through MCP, teams can ask Claude, ChatGPT, or Gemini to launch a simulation, pull a skill report, or check who is job-ready, and Skillwell hands back the result."}}]}</script>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which LMS platforms does Skillwell integrate with?", "acceptedAnswer": {"@type": "Answer", "text": "Skillwell connects to major LMS and LXP platforms including Canvas, Blackboard, Moodle, D2L Brightspace, Docebo, Cornerstone, Degreed, Workday, and SAP SuccessFactors, plus the LTI 1.3, SCORM, and xAPI standards."}}, {"@type": "Question", "name": "Can learners launch Skillwell from our existing systems?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Single sign-on and deep linking mean learners never leave your system of record, and grades and verified skill records flow back automatically."}}, {"@type": "Question", "name": "Does Skillwell work with AI assistants?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Through MCP, teams can ask Claude, ChatGPT, Gemini, or Grok to launch a simulation, pull a skill report, or check who is job-ready, and Skillwell hands back the result."}}]}</script>
     </section>
   </div>
 </div>
@@ -5237,10 +5333,11 @@ if (!reduceMotion) {
   }, 3400);
 }
 
-// engine tabs (Claude / ChatGPT / Gemini) — swap the chat transcript and the whole window chrome
+// engine tabs (Claude / ChatGPT / Gemini / Grok) — swap the chat transcript and the whole window chrome
 var CLAUDE_MARK = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg>';
 var CHATGPT_MARK = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#0D0D0D"/></svg>';
 var GEMINI_MARK = '<svg width="14" height="14" viewBox="0 0 24 24"><defs><linearGradient id="gemGrad2" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#D86BE0"/></linearGradient></defs><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="url(#gemGrad2)"/></svg>';
+var GROK_MARK = '<svg width="14" height="14" viewBox="0 0 34 33" fill="#0D0D0D"><path d="M13.2371 21.0407L24.3186 12.8506C24.8619 12.4491 25.6384 12.6057 25.8973 13.2294C27.2597 16.5185 26.651 20.4712 23.9403 23.1851C21.2297 25.8989 17.4581 26.4941 14.0108 25.1386L10.2449 26.8843C15.6463 30.5806 22.2053 29.6665 26.304 25.5601C29.5551 22.3051 30.562 17.8683 29.6205 13.8673L29.629 13.8758C28.2637 7.99809 29.9647 5.64871 33.449 0.844576C33.5314 0.730667 33.6139 0.616757 33.6964 0.5L29.1113 5.09055V5.07631L13.2343 21.0436"/><path d="M10.9503 23.0313C7.07343 19.3235 7.74185 13.5853 11.0498 10.2763C13.4959 7.82722 17.5036 6.82767 21.0021 8.2971L24.7595 6.55998C24.0826 6.07017 23.215 5.54334 22.2195 5.17313C17.7198 3.31926 12.3326 4.24192 8.67479 7.90126C5.15635 11.4239 4.0499 16.8403 5.94992 21.4622C7.36924 24.9165 5.04257 27.3598 2.69884 29.826C1.86829 30.7002 1.0349 31.5745 0.36364 32.5L10.9474 23.0341"/></svg>';
 var engineData = [
   { id:'claude', name:'Claude', model:'Sonnet 5.5', mark:CLAUDE_MARK, accent:'#D97757',
     user: "Launch a sim for a new manager's first difficult conversation with a direct report.",
@@ -5253,7 +5350,11 @@ var engineData = [
   { id:'gemini', name:'Gemini', model:'3.6 Flash', mark:GEMINI_MARK, accent:'#4C8DFF',
     user: "Show me the skill record for everyone who completed Safety Protocol v3 this month.",
     tool: 'Checked Skillwell',
-    bot: "38 completed, 31 scored 90+. The 7 below threshold are flagged for a retake. Want me to schedule it?", cta: "View in Skillwell" }
+    bot: "38 completed, 31 scored 90+. The 7 below threshold are flagged for a retake. Want me to schedule it?", cta: "View in Skillwell" },
+  { id:'grok', name:'Grok', model:'Grok 4.1', mark:GROK_MARK, accent:'#141414',
+    user: "Spin up a sales objection sim for the new pricing launch.",
+    tool: 'Called Skillwell',
+    bot: 'Done. "Defending the Price Increase" is live: a conversational sim where the customer pushes back hard on renewal cost. It scores how well reps hold the line without burning the relationship.', cta: "Open in Skillwell" }
 ];
 var engineBtns = document.querySelectorAll('.engine-tab');
 var chatCardEl = document.getElementById('chatCard');
@@ -5271,8 +5372,7 @@ function renderEngine(i){
   chatBody.innerHTML =
     '<div class="chat-line user"><div class="chat-bubble user-bubble">'+d.user+'</div></div>'+
     '<div class="chat-line"><div class="chat-bubble"><div class="chat-tool"><span class="ct-badge">S</span>'+d.tool+'</div>'+d.bot+
-    '<div class="chat-cta" style="background:'+d.accent+'"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'+d.cta+'</div></div></div>';
-  inputBar.innerHTML = 'Reply to '+d.name+'…<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<div class="chat-cta" style="background:'+d.accent+';color:'+(d.ctaFg||'#fff')+'"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'+d.cta+'</div></div></div>';
 }
 engineBtns.forEach(function(btn,i){
   btn.addEventListener('click', function(){
@@ -5282,6 +5382,56 @@ engineBtns.forEach(function(btn,i){
   });
 });
 renderEngine(0);
+
+// chat bar typing loop: scenarios type themselves, hold, then erase, so the section reads as a living demo
+(function(){
+  var el = document.getElementById('ciText');
+  if (!el) return;
+  var SCENARIOS = [
+    'Launch a de-escalation sim for the night shift team.',
+    "Pull this month's skill report for new hires.",
+    'Who is verified on the new compliance policy?'
+  ];
+  if (reduceMotion) { el.textContent = SCENARIOS[0]; return; }
+  var si = 0, ci = 0, deleting = false;
+  function tick(){
+    var s = SCENARIOS[si];
+    if (!deleting) {
+      ci++;
+      el.textContent = s.slice(0, ci);
+      if (ci === s.length) { deleting = true; return setTimeout(tick, 2400); }
+      return setTimeout(tick, 34 + Math.random()*46);
+    }
+    ci -= 3;
+    if (ci <= 0) { ci = 0; deleting = false; si = (si + 1) % SCENARIOS.length; el.textContent = ''; return setTimeout(tick, 420); }
+    el.textContent = s.slice(0, ci);
+    return setTimeout(tick, 14);
+  }
+  el.textContent = '';
+  setTimeout(tick, 900);
+})();
+
+// Latest-post banner on Resources. In HubL this whole block is blog_recent_posts('<resources blog id>', 1):
+// title, url, and featured_image come from the CMS so nobody ever updates it by hand. The mockup pins the
+// current latest post and upgrades itself from the live RSS feed when same-origin allows.
+(function(){
+  var banner = document.getElementById('latestBanner');
+  if (!banner || !window.fetch) return;
+  fetch('https://www.skillwell.com/resources/rss.xml').then(function(r){ return r.text(); }).then(function(xml){
+    var doc = new DOMParser().parseFromString(xml, 'text/xml');
+    var item = doc.querySelector('item');
+    if (!item) return;
+    var title = item.querySelector('title');
+    var link = item.querySelector('link');
+    var desc = item.querySelector('description');
+    if (!title || !link) return;
+    banner.href = link.textContent.trim();
+    document.getElementById('lbTitle').textContent = title.textContent.trim();
+    var img = desc && (desc.textContent.match(/src="([^"]+)"/) || [])[1];
+    var im = document.getElementById('lbImg');
+    if (img && im) { banner.classList.remove('no-img'); im.src = img; }
+  }).catch(function(){ /* cross-origin in the mockup: the pinned snapshot stays */ });
+})();
 
 // magnetic cursor pull on pill CTAs, borrowed from the original mockup's taste detail
 (function(){
