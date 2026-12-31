@@ -382,12 +382,7 @@ section{padding:96px 0}
 .chat-tool .ct-chevron{margin-left:2px;opacity:.7}
 .chat-bubble{border-radius:4px 14px 14px 14px;padding:0;font-size:15.5px;line-height:1.5;flex:1;color:var(--eng-fg);font-family:var(--font-body)}
 .chat-bubble.user-bubble{background:var(--eng-userbg);border:none;border-radius:18px 18px 4px 18px;padding:12px 18px;flex:none;max-width:78%}
-.chat-inputbar{margin:0 20px 20px;border:1.5px solid var(--eng-line);border-radius:999px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--eng-fg);opacity:.72;font-size:13.5px;font-family:var(--font-body)}
-.ci-left{display:flex;align-items:center;min-width:0;overflow:hidden}
-.ci-text{white-space:nowrap}
-.ci-caret{flex:none;display:inline-block;width:1.5px;height:15px;background:currentColor;margin-left:3px;animation:ciBlink 1.06s steps(2,start) infinite}
-@keyframes ciBlink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ci-caret{animation:none}}
+.chat-inputbar{margin:0 20px 20px;border:1.5px solid var(--eng-line);border-radius:999px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;color:var(--eng-fg);opacity:.5;font-size:13.5px;font-family:var(--font-body)}
 .chat-cta{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:12px;background:var(--c-verified);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
 .try-copy p.lede{color:var(--c-mist-soft);font-size:17px;max-width:48ch;margin:18px 0 28px}
 
@@ -1237,7 +1232,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
     <div class="build-bar-wrap">
       <span class="build-bar-kicker">Build any training</span>
       <div class="build-bar" aria-hidden="true">
-        <span class="build-bar-text">Build me a simulation for handling a refund request that turns hostile<span class="build-caret"></span></span>
+        <span class="build-bar-text"><span id="buildType">Build me a simulation for handling a refund request that turns hostile</span><span class="build-caret"></span></span>
         <span class="build-bar-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <p class="build-bar-note">If your scenario exists, Skillwell can build training for it.</p>
@@ -1518,7 +1513,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
             </div>
           </div>
         </div>
-        <div class="chat-inputbar"><span class="ci-left"><span class="ci-text" id="ciText">Launch a de-escalation sim for the night shift team.</span><span class="ci-caret" aria-hidden="true"></span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="chat-inputbar">Reply to Claude…<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
   </div>
@@ -5393,6 +5388,7 @@ function renderEngine(i){
     '<div class="chat-line user"><div class="chat-bubble user-bubble">'+d.user+'</div></div>'+
     '<div class="chat-line"><div class="chat-bubble"><div class="chat-tool"><span class="ct-badge">S</span>'+d.tool+'</div>'+d.bot+
     '<div class="chat-cta" style="background:'+d.accent+';color:'+(d.ctaFg||'#fff')+'"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'+d.cta+'</div></div></div>';
+  inputBar.innerHTML = 'Reply to '+d.name+'…<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 engineBtns.forEach(function(btn,i){
   btn.addEventListener('click', function(){
@@ -5403,27 +5399,27 @@ engineBtns.forEach(function(btn,i){
 });
 renderEngine(0);
 
-// chat bar typing loop: scenarios type themselves, hold, then erase, so the section reads as a living demo
+// "Build any training" bar types real scenarios in a loop, echoing the use-case cards above it
 (function(){
-  var el = document.getElementById('ciText');
+  var el = document.getElementById('buildType');
   if (!el) return;
-  var SCENARIOS = [
-    'Launch a de-escalation sim for the night shift team.',
-    "Pull this month's skill report for new hires.",
-    'Who is verified on the new compliance policy?'
+  var PROMPTS = [
+    'Build me a simulation for handling a refund request that turns hostile',
+    'Build an Econ 101 course that adapts to every student',
+    'Build a coaching sim for a hard conversation with a direct report'
   ];
-  if (reduceMotion) { el.textContent = SCENARIOS[0]; return; }
+  if (reduceMotion) { el.textContent = PROMPTS[0]; return; }
   var si = 0, ci = 0, deleting = false;
   function tick(){
-    var s = SCENARIOS[si];
+    var s = PROMPTS[si];
     if (!deleting) {
       ci++;
       el.textContent = s.slice(0, ci);
-      if (ci === s.length) { deleting = true; return setTimeout(tick, 2400); }
+      if (ci === s.length) { deleting = true; return setTimeout(tick, 2600); }
       return setTimeout(tick, 34 + Math.random()*46);
     }
     ci -= 3;
-    if (ci <= 0) { ci = 0; deleting = false; si = (si + 1) % SCENARIOS.length; el.textContent = ''; return setTimeout(tick, 420); }
+    if (ci <= 0) { ci = 0; deleting = false; si = (si + 1) % PROMPTS.length; el.textContent = ''; return setTimeout(tick, 420); }
     el.textContent = s.slice(0, ci);
     return setTimeout(tick, 14);
   }
