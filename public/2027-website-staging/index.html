@@ -302,6 +302,14 @@ section{padding:96px 0}
 .tryfull:hover .tryfull-cta{transform:translateX(-50%) translateY(-3px)}
 .embed-fallback{text-align:center;color:var(--c-mist-soft);font-size:13.5px;margin-top:14px}
 .embed-fallback a{color:var(--c-lime);text-decoration:underline}
+/* mobile: the embeds become single-scroll previews, framed tight like tryskillwell.com itself on a phone.
+   pointer-events off means the page keeps one natural scroll; the pill opens the real thing. */
+@media (max-width:900px){
+  .embed-full{padding:0 12px}
+  .embed-full iframe{height:82vh;border-radius:18px;pointer-events:none;box-shadow:0 26px 48px -28px rgba(14,72,84,.5)}
+  .embed-open{left:50%;right:auto;transform:translateX(-50%);bottom:14px;white-space:nowrap}
+  .demo-window iframe{height:70vh;pointer-events:none}
+}
 
 /* use case cards — same looping avatar GIF reused as a placeholder across all six, tinted per card by --uc1/--uc2; swap for real per-scenario footage when it lands */
 .uc-row{margin-top:8px;padding:4px 0}
@@ -495,6 +503,18 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   .mobile-nav details .mobile-nav-label:first-of-type{margin-top:6px}
   .mobile-nav-cta{display:flex;flex-direction:column;gap:10px;margin-top:20px}
   .mobile-nav-cta .btn{width:100%;justify-content:center}
+  /* cloned desktop megas, restacked vertically inside the accordion panels */
+  .mobile-nav .mega{position:static;display:block;margin:14px 0 6px;padding:0;border:0;box-shadow:none;background:none;width:auto}
+  .mobile-nav .mega-flex{flex-direction:column;gap:14px}
+  .mobile-nav .mega-feature{width:100%;min-height:0;padding:18px 20px}
+  .mobile-nav .mf-desc{max-width:none}
+  .mobile-nav .mega-col ul{white-space:normal}
+  .mobile-nav .mega-col a,.mobile-nav .mega-links a{min-width:0;padding:9px 4px;border-bottom:0}
+  .mobile-nav .mega-links a{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .mobile-nav .mega-links a b{font-size:14.5px}
+  .mobile-nav .mega-team,.mobile-nav .mega-stories{width:100%;padding:18px 20px}
+  .mobile-nav .mega-trybar{margin-top:14px;padding:12px 14px}
+  .mobile-nav .mega-trybar span{font-size:13px}
 }
 
 /* ===== Customer Stories module (dropped in as supplied, self-namespaced under .sw-cs) ===== */
@@ -1087,20 +1107,22 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   </nav>
 </header>
 <div class="mobile-nav" id="mobileNav">
-    <details>
+    <!-- the three panels are rebuilt at load from the desktop megas (data-mega-from), so hamburger and
+         dropdowns can never drift apart; the plain links below are the no-JS fallback -->
+    <details data-mega-from="platform">
       <summary>Platform</summary>
       <a href="#platform" onclick="swGoto('platform',event)">The Platform: Build &middot; Learn &middot; Practice &middot; Prove</a>
       <a href="#convo" onclick="swGoto('convo',event)">New: Conversational Simulations</a>
       <a href="#integrations" onclick="swGoto('integrations',event)">Integrations</a>
       <a href="https://tryskillwell.com" target="_blank" rel="noopener">Try Skillwell</a>
     </details>
-    <details>
+    <details data-mega-from="services">
       <summary>Services</summary>
       <a href="#build-learning" onclick="swGoto('build-learning',event)">Build Learning</a>
       <a href="#skills-taxonomy" onclick="swGoto('skills-taxonomy',event)">Skills Taxonomy</a>
       <a href="#team" onclick="swGoto('team',event)">Meet the team</a>
     </details>
-    <details>
+    <details data-mega-from="solutions">
       <summary>Solutions</summary>
       <a href="#consulting" onclick="swGoto('consulting',event)">Consulting firms</a>
       <a href="#frontline" onclick="swGoto('frontline',event)">Frontline workforce</a>
@@ -5202,6 +5224,18 @@ if(location.hash === '#webinar-life-sciences'){ swGoto('webinar-life-sciences');
 if(location.hash === '#integrations'){ swGoto('integrations'); }
 
 // footer mirrors the nav dropdowns: update the nav, footer follows
+// mobile nav mirrors the desktop megas: each accordion panel is rebuilt from its dropdown at load,
+// carrying the same feature cards, described links, team strip, stories card, and trybar
+document.querySelectorAll('.mobile-nav details[data-mega-from]').forEach(function(panel){
+  var mega = document.querySelector('.mega[data-nav="' + panel.getAttribute('data-mega-from') + '"]');
+  if (!mega) return;
+  panel.querySelectorAll('a').forEach(function(a){ a.remove(); });
+  var clone = mega.cloneNode(true);
+  clone.removeAttribute('data-nav');
+  clone.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); });
+  panel.appendChild(clone);
+});
+
 document.querySelectorAll('[data-footer-from]').forEach(function(col){
   var mega = document.querySelector('.mega[data-nav="' + col.getAttribute('data-footer-from') + '"]');
   if(!mega) return;
