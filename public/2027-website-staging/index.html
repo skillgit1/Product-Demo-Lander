@@ -644,7 +644,7 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
 .g-frame-bar span{margin-left:8px;font-family:var(--font-body);font-size:12.5px;font-weight:600;color:var(--c-ink-80);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g-frame-body{flex:1;background:#F5F6F4;display:grid;place-items:center}
 .g-frame-body span{font-size:12.5px;color:var(--c-mist);border:1.5px dashed var(--c-mist-soft);border-radius:999px;padding:8px 16px}
-.g-frame-body img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.g-frame-body img{width:100%;height:100%;object-fit:contain;display:block;background:#F5F6F4}
 .gallery-card figcaption{margin-top:14px;font-size:14.5px;color:var(--c-ink-80);line-height:1.5;padding-right:14px;text-wrap:pretty}
 .gallery-card figcaption b{color:var(--c-ink);font-weight:600}
 @media (max-width:900px){.prob-row{grid-template-columns:1fr;gap:28px;margin-top:48px}.gallery-card{flex-basis:82vw}.statement{padding:72px 0 24px}}
@@ -691,14 +691,16 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
 .segment-card .seg-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--p-c1);color:#fff;margin-bottom:16px}
 .segment-card h3{font-family:var(--font-display);font-size:17px;color:var(--c-ink);margin-bottom:8px}
 .segment-card p{font-size:14px;color:var(--c-ink-80);line-height:1.55}
-.quote-card{background:var(--c-paper);border-radius:6px 26px 26px 26px;padding:44px;box-shadow:0 40px 70px -34px rgba(14,72,84,.25),0 1px 0 rgba(255,255,255,.6) inset;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
-.quote-card .qmark{font-family:var(--font-display);font-size:60px;line-height:1;color:var(--p-c1);display:block;margin-bottom:-14px}
+.quote-card{background:var(--c-paper);border:1px solid var(--c-mist-soft);border-radius:22px;padding:52px 56px;box-shadow:0 30px 60px -40px rgba(14,72,84,.3);display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.quote-card .qmark{font-family:var(--font-display);font-size:44px;line-height:1;color:var(--c-verified);display:block;margin-bottom:-6px}
 .quote-card blockquote{font-family:var(--font-display);font-size:21px;line-height:1.42;color:var(--c-ink);margin:0}
-.quote-card .qwho{margin-top:18px;font-size:14px;color:var(--c-ink-80)}
+.quote-card .qwho{margin-top:22px;font-size:14px;color:var(--c-mist)}
+.quote-card .qwho b{display:block;color:var(--c-ink);font-size:15px;margin-bottom:2px}
 .quote-card .qwho b{color:var(--c-ink);display:block;font-size:15px;font-family:var(--font-body)}
-.quote-card .qstat{flex:none;text-align:center;background:var(--c-sand);border-radius:16px;padding:22px 24px;min-width:148px}
-.quote-card .qstat b{display:block;font-family:var(--font-display);font-size:30px;color:var(--p-c1);line-height:1.1}
-.quote-card .qstat span{font-size:12.5px;color:var(--c-ink-80);display:block;margin-top:6px}
+.quote-card .qstat{position:relative;overflow:hidden;flex:none;text-align:left;background:linear-gradient(150deg,var(--c-ink) 0%,#0a3741 70%,var(--c-verified-dark) 170%);border-radius:18px;padding:30px 32px;min-width:220px}
+.quote-card .qstat::before{content:'';position:absolute;top:-45%;right:-30%;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c-lime),transparent 65%);opacity:.4}
+.quote-card .qstat b{position:relative;display:block;font-family:var(--font-display);font-size:36px;color:var(--c-lime);line-height:1.1}
+.quote-card .qstat span{position:relative;font-size:13px;color:var(--c-mist-soft);display:block;margin-top:8px;line-height:1.5}
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:760px){.demo-grid{grid-template-columns:1fr}}
 .compare-table{display:grid;grid-template-columns:1fr 1.08fr;gap:0 40px;align-items:stretch}
@@ -2791,15 +2793,15 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- reality-art panels: gradient placeholders now, agency photography drops in as background-image -->
       <div class="reality-grid">
         <div class="reality-panel" data-reveal style="--i:0">
-          <div class="reality-art" style="--ra:var(--p-c1)"></div>
+          <div class="reality-art" style="--ra:var(--p-c1);background-image:url('media/screenshots/lecture.jpeg')"></div>
           <h3>Community colleges</h3><p>Get large, high-attrition gateway courses to the students who need remediation most, without adding faculty hours.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:1">
-          <div class="reality-art" style="--ra:var(--c-verified-dark)"></div>
+          <div class="reality-art" style="--ra:var(--c-verified-dark);background-image:url('media/screenshots/practice.jpg')"></div>
           <h3>Four-year universities</h3><p>Bring career-oriented programs, business, healthcare, nursing, into realistic practice before students hit the field.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:2">
-          <div class="reality-art" style="--ra:var(--c-ink-80)"></div>
+          <div class="reality-art" style="--ra:var(--c-ink-80);background-image:url('media/screenshots/readiness.jpg')"></div>
           <h3>Online &amp; hybrid programs</h3><p>Replace passive video lectures with adaptive, graded practice that works asynchronously, across non-credit, micro-credential, and professional &amp; continuing education programs.</p>
         </div>
       </div>
@@ -3016,15 +3018,15 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- reality-art panels: gradient placeholders now, agency photography drops in as background-image -->
       <div class="reality-grid">
         <div class="reality-panel" data-reveal style="--i:0">
-          <div class="reality-art" style="--ra:var(--p-c1)"></div>
+          <div class="reality-art" style="--ra:var(--p-c1);background-image:url('media/screenshots/retail-1.jpg')"></div>
           <h3>Retail</h3><p>Get seasonal teams ready faster. Accelerate onboarding, prepare associates for difficult customer interactions, and verify job readiness before their first shift.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:1">
-          <div class="reality-art" style="--ra:var(--c-verified-dark)"></div>
+          <div class="reality-art" style="--ra:var(--c-verified-dark);background-image:url('media/screenshots/retail-4.jpg')"></div>
           <h3>Hospitality</h3><p>Deliver consistent service at scale. Prepare high-turnover teams to handle guest complaints and meet service standards across locations.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:2">
-          <div class="reality-art" style="--ra:var(--c-ink-80)"></div>
+          <div class="reality-art" style="--ra:var(--c-ink-80);background-image:url('media/screenshots/healthcare-2.jpg')"></div>
           <h3>Healthcare</h3><p>Build competency where it matters most. Help staff practice safety protocols and demonstrate critical competencies.</p>
         </div>
       </div>
@@ -3237,15 +3239,15 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- reality-art panels: gradient placeholders now, agency photography drops in as background-image -->
       <div class="reality-grid">
         <div class="reality-panel" data-reveal style="--i:0">
-          <div class="reality-art" style="--ra:var(--p-c1)"></div>
+          <div class="reality-art" style="--ra:var(--p-c1);background-image:url('media/screenshots/compliance-3.jpg')"></div>
           <h3>Certification bodies</h3><p>Turn a competency blueprint into realistic simulation-based exams members actually prepare for.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:1">
-          <div class="reality-art" style="--ra:var(--c-verified-dark)"></div>
+          <div class="reality-art" style="--ra:var(--c-verified-dark);background-image:url('media/screenshots/compliance-4.png')"></div>
           <h3>Trade &amp; licensing boards</h3><p>Verify practical competence behind a license, not just completed coursework hours.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:2">
-          <div class="reality-art" style="--ra:var(--c-ink-80)"></div>
+          <div class="reality-art" style="--ra:var(--c-ink-80);background-image:url('media/screenshots/practice.jpg')"></div>
           <h3>Membership associations</h3><p>Give members personalized continuing education they can take anytime, anywhere, with a tangible skills record that makes dues feel worth it.</p>
         </div>
       </div>
@@ -3450,15 +3452,15 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- reality-art panels: gradient placeholders now, agency photography drops in as background-image -->
       <div class="reality-grid">
         <div class="reality-panel" data-reveal style="--i:0">
-          <div class="reality-art" style="--ra:var(--p-c1)"></div>
+          <div class="reality-art" style="--ra:var(--p-c1);background-image:url('media/screenshots/healthcare-1.jpg')"></div>
           <h3>Pharma &amp; biotech</h3><p>Ensure GxP and Code of Conduct training holds up under audit, at global scale.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:1">
-          <div class="reality-art" style="--ra:var(--c-verified-dark)"></div>
+          <div class="reality-art" style="--ra:var(--c-verified-dark);background-image:url('media/screenshots/healthcare-3.jpg')"></div>
           <h3>Medical device &amp; diagnostics</h3><p>Verify field teams can apply complex product and safety knowledge, not just recite it.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:2">
-          <div class="reality-art" style="--ra:var(--c-ink-80)"></div>
+          <div class="reality-art" style="--ra:var(--c-ink-80);background-image:url('media/screenshots/healthcare-4.png')"></div>
           <h3>Clinical &amp; commercial teams</h3><p>Practice handling difficult HCP questions before the conversation happens in the field.</p>
         </div>
       </div>
@@ -3677,15 +3679,15 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- reality-art panels: gradient placeholders now, agency photography drops in as background-image -->
       <div class="reality-grid">
         <div class="reality-panel" data-reveal style="--i:0">
-          <div class="reality-art" style="--ra:var(--p-c1)"></div>
+          <div class="reality-art" style="--ra:var(--p-c1);background-image:url('media/screenshots/compliance-1.jpg')"></div>
           <h3>Strategy &amp; management consulting</h3><p>Practice the client-facing moments that define a project, before the project starts.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:1">
-          <div class="reality-art" style="--ra:var(--c-verified-dark)"></div>
+          <div class="reality-art" style="--ra:var(--c-verified-dark);background-image:url('media/screenshots/readiness.jpg')"></div>
           <h3>Technology &amp; implementation</h3><p>Keep delivery teams current on fast-moving platforms without pulling them off billable work.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:2">
-          <div class="reality-art" style="--ra:var(--c-ink-80)"></div>
+          <div class="reality-art" style="--ra:var(--c-ink-80);background-image:url('media/screenshots/compliance-3.jpg')"></div>
           <h3>Audit &amp; advisory firms</h3><p>Verify judgment and client-communication skills, not just technical sign-off.</p>
         </div>
       </div>
@@ -3744,9 +3746,9 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
           <div class="spark" aria-hidden="true"><i style="height:30%"></i><i style="height:45%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:100%"></i></div>
         </div>
         <div class="stat-tile" tabindex="0" style="--tile-acc:var(--c-verified)">
-          <span class="stat-head">Prove leader readiness</span>
-          <span class="stat-num" data-count="97" data-suffix="%">97%</span>
-          <span class="stat-desc">Capgemini emerging-leader pass rate after practice attempts (79.1% first try)</span>
+          <span class="stat-head">Built to scale</span>
+          <span class="stat-num" data-count="40" data-suffix="K+">40K+</span>
+          <span class="stat-desc">Capgemini leaders gaining annual access to the leadership simulation</span>
           <div class="spark" aria-hidden="true"><i style="height:40%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:100%"></i></div>
         </div>
         <div class="stat-tile" tabindex="0" style="--tile-acc:var(--c-sky)">
@@ -3902,15 +3904,15 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
       <!-- reality-art panels: gradient placeholders now, agency photography drops in as background-image -->
       <div class="reality-grid">
         <div class="reality-panel" data-reveal style="--i:0">
-          <div class="reality-art" style="--ra:var(--p-c1)"></div>
+          <div class="reality-art" style="--ra:var(--p-c1);background-image:url('media/screenshots/leadership-journeys.jpg')"></div>
           <h3>Frontline managers</h3><p>Build first-time managers' confidence in coaching, feedback, and difficult conversations.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:1">
-          <div class="reality-art" style="--ra:var(--c-verified-dark)"></div>
+          <div class="reality-art" style="--ra:var(--c-verified-dark);background-image:url('media/screenshots/practice.jpg')"></div>
           <h3>Mid-level leaders</h3><p>Practice strategic decision-making and stakeholder management before it's a live high-stakes moment.</p>
         </div>
         <div class="reality-panel" data-reveal style="--i:2">
-          <div class="reality-art" style="--ra:var(--c-ink-80)"></div>
+          <div class="reality-art" style="--ra:var(--c-ink-80);background-image:url('media/screenshots/compliance-1.jpg')"></div>
           <h3>Executive &amp; succession pipeline</h3><p>Give the business objective, verifiable data on who's ready for what's next.</p>
         </div>
       </div>
