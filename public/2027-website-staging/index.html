@@ -406,41 +406,31 @@ section{padding:96px 0}
 @media (max-width:900px){.faq-list{grid-template-columns:1fr}}
 .newsletter-band{background:var(--c-ink);padding:72px 0}
 .newsletter-kicker{display:inline-block;font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-lime)}
-.skr-card{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;background:linear-gradient(135deg,#10505D 0%,#06282F 70%);border-radius:28px;padding:60px 64px;overflow:hidden}
-.skr-card::before{content:'';position:absolute;inset:0;background:radial-gradient(520px 320px at 76% 28%,rgba(201,243,41,.15),transparent 70%);pointer-events:none}
+.skr-card{position:relative;display:grid;grid-template-columns:1fr 240px;gap:44px;align-items:center;background:linear-gradient(135deg,#10505D 0%,#06282F 70%);border-radius:24px;padding:40px 52px;overflow:hidden}
+.skr-card::before{content:'';position:absolute;inset:0;background:radial-gradient(420px 260px at 84% 42%,rgba(201,243,41,.12),transparent 70%);pointer-events:none}
 .skr-copy{position:relative;z-index:2}
-.skr-copy h2{color:var(--c-paper);margin:12px 0 12px}
-.skr-copy > p{color:var(--c-mist-soft);font-size:16px;max-width:46ch}
-.skr-form{display:flex;gap:8px;margin-top:28px;max-width:440px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.skr-copy h2{color:var(--c-paper);margin:10px 0 8px}
+.skr-copy > p{color:var(--c-mist-soft);font-size:15.5px;max-width:54ch}
+.skr-form{display:flex;gap:8px;margin-top:22px;max-width:430px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:999px;padding:5px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
 .skr-form:focus-within{border-color:var(--c-lime);background:rgba(255,255,255,.09);box-shadow:0 0 0 5px rgba(201,243,41,.12)}
-.skr-form input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--c-paper);font-family:var(--font-body);font-size:15px;padding:10px 4px 10px 18px}
+.skr-form input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--c-paper);font-family:var(--font-body);font-size:15px;padding:9px 4px 9px 17px}
 .skr-form input::placeholder{color:var(--c-mist)}
-.skr-form button{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--c-lime);color:var(--c-ink);font-family:var(--font-body);font-weight:700;font-size:14.5px;padding:12px 22px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.skr-form button{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--c-lime);color:var(--c-ink);font-family:var(--font-body);font-weight:700;font-size:14.5px;padding:11px 20px;cursor:pointer}
 .skr-form button svg{transition:transform .2s ease}
 .skr-form button:hover svg{transform:translateX(3px)}
-.skr-note{display:block;margin-top:12px;font-size:12.5px;color:var(--c-mist)}
-.skr-visual{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:320px;perspective:1100px}
-.skr-sheet{position:absolute;width:200px;height:264px;background:#F7F6F1;border-radius:6px;transform:rotate(9deg) translate(78px,14px);box-shadow:0 24px 50px -24px rgba(0,0,0,.55);padding:22px 18px;display:flex;flex-direction:column;gap:9px}
-.skr-sheet i{display:block;height:7px;border-radius:4px;background:#DEDBD0}
-.skr-sheet i:nth-child(1){width:62%;height:10px;background:#0E4854}
-.skr-sheet i:nth-child(4){width:48%}
-.skr-sheet i:nth-child(6){width:72%}
-.skr-book{position:relative;width:230px;aspect-ratio:17/22;transform:rotateY(-17deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);border-radius:4px 10px 10px 4px;box-shadow:-30px 36px 60px -26px rgba(0,0,0,.65)}
-.skr-card:hover .skr-book{transform:rotateY(-8deg) rotateX(2deg)}
-.skr-pages{position:absolute;top:3px;bottom:3px;right:-7px;width:7px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(180deg,#FFFFFF 0 2px,#DDD9CC 2px 3px)}
-.skr-cover{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:linear-gradient(160deg,#F6F3EA 0%,#EFE8D7 100%);padding:26px 24px 22px;display:flex;flex-direction:column;overflow:hidden}
-.skr-cover::before{content:'';position:absolute;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,rgba(14,72,84,.3),transparent)}
-.skr-vol{font-family:var(--font-body);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-verified-dark)}
-.skr-cover strong{font-family:var(--font-display);font-weight:600;font-size:35px;line-height:1.04;color:var(--c-ink);margin-top:10px}
-.skr-cover-chart{display:flex;align-items:flex-end;gap:7px;height:62px;margin-top:auto;margin-bottom:16px}
-.skr-cover-chart i{flex:1;border-radius:3px 3px 0 0;background:rgba(14,72,84,.16);height:var(--h)}
-.skr-cover-chart i.hi{background:var(--c-verified)}
-.skr-cover-chart i.top{background:#AFCC2A}
-.skr-brand{font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--c-verified-dark)}
-.skr-chip{position:absolute;left:0;bottom:1%;background:var(--c-lime);color:var(--c-ink);font-family:var(--font-body);font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:999px;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);animation:skrFloat 5.5s ease-in-out infinite}
-@keyframes skrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.skr-chip{animation:none}}
-@media (max-width:900px){.skr-card{grid-template-columns:1fr;padding:36px 22px 44px;gap:34px}.skr-visual{min-height:270px;order:-1}.skr-book{width:182px}.skr-sheet{width:158px;height:210px;transform:rotate(9deg) translate(60px,10px)}.skr-form{max-width:none}.skr-form button{padding:12px 16px}.skr-chip{left:0;bottom:2%}}
+.skr-visual{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:224px;perspective:900px}
+.skr-shadow{position:absolute;bottom:10px;left:50%;width:190px;height:24px;transform:translateX(-56%);background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);filter:blur(5px)}
+.skr-book{position:relative;width:156px;aspect-ratio:10/13.6;transform:rotateY(-24deg) rotateX(1.5deg);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(-14px 18px 22px rgba(0,0,0,.42))}
+.skr-card:hover .skr-book{transform:rotateY(-14deg) rotateX(1deg)}
+.skr-pages{position:absolute;top:3px;bottom:4px;right:-7px;width:8px;border-radius:0 2px 2px 0;background:repeating-linear-gradient(180deg,#F6F3EA 0 1.4px,#CBC5B2 1.4px 2.4px);box-shadow:inset -2px 0 3px rgba(0,0,0,.38)}
+.skr-cover{position:absolute;inset:0;border-radius:3px 9px 9px 3px;padding:20px 16px 16px 24px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(118deg,#0D4350 0%,#0E4854 30%,#0A323C 74%,#082A33 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(255,255,255,.07),inset 0 -2px 3px rgba(0,0,0,.45),inset 2px 0 2px rgba(0,0,0,.3)}
+.skr-cover::before{content:'';position:absolute;top:0;bottom:0;left:10px;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 45%,rgba(255,255,255,.12) 72%,rgba(0,0,0,.2) 100%)}
+.skr-cover::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 16%,transparent 30%,transparent 72%,rgba(255,255,255,.05) 100%),url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0"/></filter><rect width="140" height="140" filter="url(%23g)"/></svg>')}
+.skr-cover strong{position:relative;font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.14;color:#EDE8D8;margin-top:8px;text-shadow:0 1px 1px rgba(0,0,0,.55)}
+.skr-rule{position:relative;width:26px;height:2px;border-radius:2px;background:var(--c-lime);margin-top:12px;box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.skr-spark{position:relative;margin-top:auto;margin-bottom:12px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.skr-brand{position:relative;font-family:var(--font-body);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,232,216,.72)}
+@media (max-width:900px){.skr-card{grid-template-columns:1fr;padding:28px 22px 34px;gap:24px}.skr-visual{order:-1;min-height:196px}.skr-book{width:134px}.skr-form{max-width:none}.skr-form button{padding:11px 16px}}
 /* latest-post banner on Resources: in HubSpot this is fed by blog_recent_posts, never edited by hand */
 .latest-banner{display:flex;align-items:center;gap:14px;margin-top:28px;padding:8px 20px 8px 8px;border:1.5px solid rgba(14,72,84,.18);border-radius:999px;text-decoration:none;color:var(--c-ink);background:var(--c-paper);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
 .latest-banner:hover{border-color:var(--c-ink);transform:translateY(-2px);box-shadow:0 18px 34px -22px rgba(14,72,84,.45)}
@@ -1556,29 +1546,27 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   <div class="wrap">
     <div class="skr-card">
       <div class="skr-copy">
-        <span class="newsletter-kicker">The Skills Report &middot; monthly</span>
+        <span class="newsletter-kicker">The Skills Report</span>
         <h2>Get the Skills Report.</h2>
-        <p>One short email a month: the skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
+        <p>The skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
         <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
           <form class="skr-form" onsubmit="return false">
             <input type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email">
             <button type="button">Subscribe<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </form>
-          <span class="skr-note">One email a month. No fluff. Unsubscribe anytime.</span>
         </div>
       </div>
       <div class="skr-visual" aria-hidden="true">
-        <div class="skr-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="skr-shadow"></span>
         <div class="skr-book">
+          <div class="skr-pages"></div>
           <div class="skr-cover">
-            <span class="skr-vol">Vol. 14 &middot; January 2027</span>
             <strong>The<br>Skills<br>Report</strong>
-            <div class="skr-cover-chart"><i style="--h:32%"></i><i style="--h:48%"></i><i class="hi" style="--h:64%"></i><i style="--h:55%"></i><i class="top" style="--h:88%"></i></div>
+            <span class="skr-rule"></span>
+            <svg class="skr-spark" width="92" height="26" viewBox="0 0 92 26" fill="none"><path d="M2 22L20 16L36 19L54 9L72 12L90 3" stroke="#C9F329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>
             <span class="skr-brand">Skillwell Research</span>
           </div>
-          <div class="skr-pages"></div>
         </div>
-        <div class="skr-chip">5M+ learners analyzed</div>
       </div>
     </div>
   </div>
@@ -4207,32 +4195,30 @@ footer.site{background:var(--c-ink);color:var(--c-mist-soft);padding:28px 0}
   <section class="newsletter-band" style="margin-top:64px">
     <div class="wrap">
       <div class="skr-card">
-        <div class="skr-copy">
-          <span class="newsletter-kicker">The Skills Report &middot; monthly</span>
-          <h2>Get the Skills Report.</h2>
-          <p>One short email a month: the skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
-          <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
-            <form class="skr-form" onsubmit="return false">
-              <input type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email">
-              <button type="button">Subscribe<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </form>
-            <span class="skr-note">One email a month. No fluff. Unsubscribe anytime.</span>
-          </div>
-        </div>
-        <div class="skr-visual" aria-hidden="true">
-          <div class="skr-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="skr-book">
-            <div class="skr-cover">
-              <span class="skr-vol">Vol. 14 &middot; January 2027</span>
-              <strong>The<br>Skills<br>Report</strong>
-              <div class="skr-cover-chart"><i style="--h:32%"></i><i style="--h:48%"></i><i class="hi" style="--h:64%"></i><i style="--h:55%"></i><i class="top" style="--h:88%"></i></div>
-              <span class="skr-brand">Skillwell Research</span>
-            </div>
-            <div class="skr-pages"></div>
-          </div>
-          <div class="skr-chip">5M+ learners analyzed</div>
+      <div class="skr-copy">
+        <span class="newsletter-kicker">The Skills Report</span>
+        <h2>Get the Skills Report.</h2>
+        <p>The skills data we're seeing across 5M+ learners, what's working in real programs, and one tactic worth stealing.</p>
+        <div class="hs-form-frame" data-region="na1" data-form-id="PLACEHOLDER_NEWSLETTER_FORM_ID" data-portal-id="PLACEHOLDER_PORTAL_ID">
+          <form class="skr-form" onsubmit="return false">
+            <input type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email">
+            <button type="button">Subscribe<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
         </div>
       </div>
+      <div class="skr-visual" aria-hidden="true">
+        <span class="skr-shadow"></span>
+        <div class="skr-book">
+          <div class="skr-pages"></div>
+          <div class="skr-cover">
+            <strong>The<br>Skills<br>Report</strong>
+            <span class="skr-rule"></span>
+            <svg class="skr-spark" width="92" height="26" viewBox="0 0 92 26" fill="none"><path d="M2 22L20 16L36 19L54 9L72 12L90 3" stroke="#C9F329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>
+            <span class="skr-brand">Skillwell Research</span>
+          </div>
+        </div>
+      </div>
+    </div>
     </div>
   </section>
 </div>
